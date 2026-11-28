@@ -117,10 +117,11 @@ button{font:inherit;color:inherit}
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:clamp(28px,4vw,56px) max(4vw,16px) 12px;max-width:1260px;margin:0 auto}
-.wm{font-size:clamp(46px,7.2vw,96px);line-height:.95}
-.wm-sub{font-size:clamp(17px,1.7vw,21px);font-weight:500;margin-top:12px;color:var(--pmut)}
-.wm-sub i{font-style:normal;color:var(--acc);padding:0 4px}
-.tagline{font:600 clamp(22px,2.6vw,30px)/1.15 var(--fd);margin-top:18px;text-wrap:balance}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sup);margin-bottom:12px}
+.wm{font-size:clamp(34px,4.6vw,62px);line-height:1.04;text-wrap:balance}
+.hlead{font-size:clamp(18px,1.7vw,21px);line-height:1.4;margin-top:16px;color:var(--pmut);max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
+.cta .btn.ghost{color:var(--paper);border-color:var(--pline)}
 .forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
 .forp b{color:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-bottom:6px}
@@ -151,14 +152,20 @@ button{font:inherit;color:inherit}
 .score{background:var(--ink);color:var(--paper);border-radius:18px;overflow:hidden}
 .srow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.3fr);gap:8px 20px;align-items:center;padding:18px 22px;border-top:1px solid var(--pline)}
 .srow:first-child{border-top:0}
-.sn{display:flex;flex-direction:column;line-height:1}
-.sn span{font-size:13px;color:var(--pmut)}
-.sn b{font:600 52px/1 var(--fd);color:var(--acc)}
+.sn{display:flex;align-items:center}
+.sn .pi{width:52px;height:52px}
 .st h3{font-size:26px}
 .st p{color:var(--pmut);margin-top:4px}
 .sl li{padding:4px 0 4px 18px;position:relative}
-.sl li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:50%;background:var(--sup)}
-@media(max-width:700px){.srow{grid-template-columns:70px minmax(0,1fr)}.sl{grid-column:1/-1}.sn b{font-size:40px}}
+.sl li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.pi{display:block;flex:none;width:44px;height:44px;color:var(--fg)}
+.pi.padel{color:var(--acct)}
+.pi.corps{color:var(--fg)}
+.pi.esprit{color:color-mix(in srgb,var(--sup) 65%,var(--fg))}
+.score .pi.padel,.score .sl .padel li::before{color:var(--acc)}
+.score .pi.corps,.score .sl .corps li::before{color:var(--paper)}
+.score .pi.esprit,.score .sl .esprit li::before{color:var(--sup)}
+@media(max-width:700px){.srow{grid-template-columns:52px minmax(0,1fr)}.sl{grid-column:1/-1}}
 .vision{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:end;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
 .vision blockquote p{font:600 clamp(28px,3.4vw,42px)/1.08 var(--fd);text-wrap:balance}
 .vis2{font-size:19px;color:var(--mut)}
@@ -184,15 +191,15 @@ button{font:inherit;color:inherit}
 @media(max-width:760px){.prob{grid-template-columns:minmax(0,1fr)}}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pillar{padding:22px}
-.pillar svg{width:110px;height:56px;display:block;margin-bottom:14px}
+.pillar>.pi{margin-bottom:14px}
 .pillar h3{font-size:28px}
 .pillar .who{font-size:14px;color:var(--mut);margin:4px 0 12px}
-.pillar li{padding:7px 0;border-top:1px solid var(--line)}
-.li{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.li-a{stroke:var(--acc);stroke-dasharray:12 10}
-.li-r{stroke:var(--fg)}
-.li-w{stroke:var(--sup)}
-.li-b{fill:var(--acc)}
+.pillar li{padding:7px 0 7px 18px;border-top:1px solid var(--line);position:relative}
+.pillar li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.pillar.padel li::before{color:var(--acct)}
+.pillar.corps li::before{color:var(--fg)}
+.pillar.esprit li::before{color:color-mix(in srgb,var(--sup) 65%,var(--fg))}
+.pillar li{color:var(--fg)}
 @media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
 .gap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:center;margin-top:28px;padding:26px;border-radius:18px;background:var(--ink);color:var(--paper)}
 .gap p.g{font:600 clamp(24px,2.8vw,34px)/1.1 var(--fd)}
@@ -205,12 +212,15 @@ button{font:inherit;color:inherit}
 .dh{background:var(--ink);color:var(--paper);padding:16px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .dh h3{font-size:24px}
 .dh>span{font:600 15px var(--fd);color:var(--acc);white-space:nowrap}
-.sch li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line)}
+.sch li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line)}
 .sch li:first-child{border-top:0}
 .sch time{font:600 17px/1.3 var(--fd);white-space:nowrap}
 .sch b{display:block;font-weight:700}
 .sch small{display:block;color:var(--mut);font-size:14px}
-.sch li.key{background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.sch .pi{width:18px;height:18px;margin-top:3px}
+.plg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.plg span.c{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 14px 4px 10px;border-radius:999px;background:var(--panel2);font-size:14px;font-weight:500}
+.plg .pi{width:18px;height:18px}
 @media(max-width:980px){.days{grid-template-columns:minmax(0,1fr)}}
 .incl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .ticks li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
@@ -250,13 +260,13 @@ button{font:inherit;color:inherit}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
 /* équipe */
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .mem{display:grid;gap:10px;align-content:start}
 .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 26px/1 var(--fd);color:var(--ink)}
 .mem h3{font-size:26px}
 .mem .role{font-weight:700;color:var(--mut)}
 .mem li{padding:6px 0;border-top:1px solid var(--line)}
-@media(max-width:900px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){div.team{grid-template-columns:minmax(0,1fr)}}
 .contact{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 26px;border-radius:18px;background:var(--ink);color:var(--paper)}
 .contact p.g{font:600 clamp(22px,2.6vw,30px)/1.15 var(--fd)}
 .contact .gs{color:var(--pmut)}
@@ -279,8 +289,21 @@ button{font:inherit;color:inherit}
 .taskcard.cdw{display:block}
 .lform{display:grid;gap:8px;align-content:start}
 .lform label,.mbox label{font-size:14px;font-weight:700}
-.lform input,.mbox input,.mbox select,.mbox textarea,.tbar input,.tbar select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
-.taskcard .lform input{border-color:var(--pline);background:color-mix(in srgb,var(--paper) 8%,var(--ink));color:var(--paper)}
+.lform input,.lform select,.lform textarea,.mbox input,.mbox select,.mbox textarea,.tbar input,.tbar select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.taskcard .lform input,.taskcard .lform select,.taskcard .lform textarea{border-color:var(--pline);background:color-mix(in srgb,var(--paper) 8%,var(--ink));color:var(--paper)}
+.lform textarea{min-height:120px;resize:vertical}
+.lform .fine{font-size:13px;color:var(--pmut);margin-top:0}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.leadok{font:600 clamp(20px,2.2vw,26px)/1.25 var(--fd)}
+.cta-end{margin-top:28px}
+.tleads{margin-bottom:24px}
+.tleads h3{font-size:22px;margin-bottom:8px}
+.lead-i{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:12px 14px;margin-top:8px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.lead-i.done{opacity:.65}
+.lead-i p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead-i small{color:var(--mut)}
+.lead-i label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
+.lead-i input{width:22px;height:22px}
 .lform .btn{margin-top:6px;justify-self:start}
 .linkbtn{border:0;background:none;padding:6px 0;min-height:44px;text-decoration:underline;cursor:pointer;justify-self:start;color:inherit;font-size:14px}
 .linkbtn.danger{color:#b4321e}
@@ -460,6 +483,9 @@ button{font:inherit;color:inherit}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="p-padel" viewBox="0 0 24 24"><path d="M5 19A10 10 0 0 1 19 5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+<symbol id="p-corps" viewBox="0 0 24 24"><path d="M10 3C8 8 7 12 9 15C11 18 13 19.5 15 21" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+<symbol id="p-esprit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.6-1-2.7 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></symbol>
 </defs></svg>
@@ -494,12 +520,13 @@ button{font:inherit;color:inherit}
   <div class="hero">
     <div class="hero-top">
       <div>
-        <h1 class="wm">3 SET RETREAT</h1>
-        <p class="wm-sub"><span lang="fr">Padel<i>·</i>Force<i>·</i>Récupération</span><span lang="de">Padel<i>·</i>Kraft<i>·</i>Erholung</span></p>
-        <p class="tagline"><span lang="fr">Trois jours. Trois sets. Un nouveau jeu.</span><span lang="de">Drei Tage. Drei Sätze. Ein neues Spiel.</span></p>
+        <p class="eyebrow"><span lang="fr">3 SET RETREAT · Padel · Corps · Esprit</span><span lang="de">3 SET RETREAT · Padel · Körper · Geist</span></p>
+        <h1 class="wm"><span lang="fr">Jouer plus fort. Réduire le risque de blessure. Mieux récupérer.</span><span lang="de">Stärker spielen. Verletzungsrisiko senken. Besser erholen.</span></h1>
+        <p class="hlead"><span lang="fr">Un retreat de padel de trois jours pour joueuses et joueurs confirmés, en Valais central.</span><span lang="de">Ein dreitägiges Padel-Retreat für erfahrene Spielende im Mittelwallis.</span></p>
         <p class="forp" data-p="padel"><span lang="fr">Pour votre centre&nbsp;: <b>12 joueurs confirmés</b>, 3 terrains et 7,5 heures de jeu par édition.</span><span lang="de">Für Ihre Halle: <b>12 erfahrene Spielende</b>, 3 Courts und 7,5 Stunden Spiel pro Ausgabe.</span></p>
-        <p class="forp" data-p="hotel"><span lang="fr">Pour votre hôtel&nbsp;: <b>12 à 15 hôtes sportifs</b>, deux nuits avec petit-déjeuner, tous au même endroit.</span><span lang="de">Für Ihr Hotel: <b>12 bis 15 sportliche Gäste</b>, zwei Nächte mit Frühstück, alle am selben Ort.</span></p>
+        <p class="forp" data-p="hotel"><span lang="fr">Pour votre hôtel&nbsp;: <b>12 hôtes sportifs</b>, deux nuits avec petit-déjeuner, tous au même endroit.</span><span lang="de">Für Ihr Hotel: <b>12 sportliche Gäste</b>, zwei Nächte mit Frühstück, alle am selben Ort.</span></p>
         <p class="forp" data-p="sponsor"><span lang="fr">Pour votre marque&nbsp;: <b>des joueurs de padel engagés</b>, trois jours au contact de vos produits.</span><span lang="de">Für Ihre Marke: <b>engagierte Padelspielende</b>, drei Tage im Kontakt mit Ihren Produkten.</span></p>
+        <div class="cta"><a class="btn" href="#partenariat"><span lang="fr">Devenir partenaire</span><span lang="de">Partner werden</span></a><a class="btn ghost" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Programm ansehen</span></a></div>
       </div>
       <dl class="facts">
         <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></dd></div>
@@ -511,14 +538,14 @@ button{font:inherit;color:inherit}
     <div class="scene" id="scene"></div>
   </div>
   <div class="band"><div class="wrap">
-    <div class="vhead"><h2><span lang="fr">Un retreat comme un match en trois sets</span><span lang="de">Ein Retreat wie ein Match in drei Sätzen</span></h2></div>
+    <div class="vhead"><h2><span lang="fr">Trois piliers, reliés</span><span lang="de">Drei Pfeiler, verbunden</span></h2></div>
     <div class="score">
-      <div class="srow"><div class="sn"><span lang="fr">Set</span><span lang="de">Satz</span><b>1</b></div><div class="st"><h3>Padel</h3><p><span lang="fr">Jouer mieux, avec des coachs.</span><span lang="de">Besser spielen, mit Coaches.</span></p></div>
-        <ul class="sl"><li><span lang="fr">Échauffement juste et Americano le vendredi</span><span lang="de">Richtiges Aufwärmen und Americano am Freitag</span></li><li><span lang="fr">3 heures de coaching, 3 coachs sur 3 terrains</span><span lang="de">3 Stunden Coaching, 3 Coaches auf 3 Courts</span></li><li><span lang="fr">Tournoi de clôture le dimanche</span><span lang="de">Abschlussturnier am Sonntag</span></li></ul></div>
-      <div class="srow"><div class="sn"><span lang="fr">Set</span><span lang="de">Satz</span><b>2</b></div><div class="st"><h3><span lang="fr">Force</span><span lang="de">Kraft</span></h3><p><span lang="fr">Un corps prêt pour le padel.</span><span lang="de">Ein Körper, der für Padel bereit ist.</span></p></div>
-        <ul class="sl"><li><span lang="fr">Prévention des blessures en studio</span><span lang="de">Verletzungsprävention im Studio</span></li><li><span lang="fr">Récupération et sommeil</span><span lang="de">Erholung und Schlaf</span></li><li><span lang="fr">Le mental de l'athlète, exercices jusqu'au dimanche</span><span lang="de">Mentaltraining mit Übungen bis Sonntag</span></li></ul></div>
-      <div class="srow"><div class="sn"><span lang="fr">Set</span><span lang="de">Satz</span><b>3</b></div><div class="st"><h3><span lang="fr">Récupération</span><span lang="de">Erholung</span></h3><p><span lang="fr">Rentrer plus frais qu'en arrivant.</span><span lang="de">Frischer nach Hause als bei der Ankunft.</span></p></div>
-        <ul class="sl"><li><span lang="fr">Massages express et taping au bord du terrain</span><span lang="de">Express-Massagen und Taping am Spielfeldrand</span></li><li><span lang="fr">Soirée spa le vendredi</span><span lang="de">Spa-Abend am Freitag</span></li><li><span lang="fr">Repas sains le samedi et le dimanche</span><span lang="de">Gesundes Essen am Samstag und Sonntag</span></li></ul></div>
+      <div class="srow"><div class="sn"><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></div><div class="st"><h3>Padel</h3><p><span lang="fr">Jouer mieux, avec des coachs.</span><span lang="de">Besser spielen, mit Coaches.</span></p></div>
+        <ul class="sl padel"><li><span lang="fr">Échauffement juste et Americano le vendredi</span><span lang="de">Richtiges Aufwärmen und Americano am Freitag</span></li><li><span lang="fr">3 heures de coaching, 3 coachs sur 3 terrains</span><span lang="de">3 Stunden Coaching, 3 Coaches auf 3 Courts</span></li><li><span lang="fr">Tournoi de clôture le dimanche</span><span lang="de">Abschlussturnier am Sonntag</span></li></ul></div>
+      <div class="srow"><div class="sn"><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></div><div class="st"><h3><span lang="fr">Corps</span><span lang="de">Körper</span></h3><p><span lang="fr">La force, de l'extérieur et de l'intérieur.</span><span lang="de">Stärke von aussen und von innen.</span></p></div>
+        <ul class="sl corps"><li><span lang="fr">Prévention des blessures en studio</span><span lang="de">Verletzungsprävention im Studio</span></li><li><span lang="fr">Force et mobilité pour le padel</span><span lang="de">Kraft und Beweglichkeit für Padel</span></li><li><span lang="fr">Repas sains le samedi et le dimanche</span><span lang="de">Gesundes Essen am Samstag und Sonntag</span></li></ul></div>
+      <div class="srow"><div class="sn"><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></div><div class="st"><h3><span lang="fr">Esprit</span><span lang="de">Geist</span></h3><p><span lang="fr">Rentrer plus frais qu'en arrivant.</span><span lang="de">Frischer nach Hause als bei der Ankunft.</span></p></div>
+        <ul class="sl esprit"><li><span lang="fr">Le mental de l'athlète, exercices jusqu'au dimanche</span><span lang="de">Mentaltraining mit Übungen bis Sonntag</span></li><li><span lang="fr">Soirée spa le vendredi</span><span lang="de">Spa-Abend am Freitag</span></li><li><span lang="fr">Massages express et taping au bord du terrain</span><span lang="de">Express-Massagen und Taping am Spielfeldrand</span></li><li><span lang="fr">Récupération et sommeil</span><span lang="de">Erholung und Schlaf</span></li></ul></div>
     </div>
     <div class="vision">
       <blockquote><p><span lang="fr">«&nbsp;Faire jouer les Suisses plus forts, plus longtemps et sans douleur.&nbsp;»</span><span lang="de">«Die Schweiz soll stärker, länger und ohne Schmerzen Padel spielen.»</span></p></blockquote>
@@ -563,14 +590,14 @@ button{font:inherit;color:inherit}
         </div>
       </div>
     </div>
-    <h3 class="sub"><span lang="fr">Notre réponse&nbsp;: trois sets, trois piliers</span><span lang="de">Unsere Antwort: drei Sätze, drei Pfeiler</span></h3>
+    <h3 class="sub"><span lang="fr">Notre réponse&#8239;: trois piliers</span><span lang="de">Unsere Antwort: drei Pfeiler</span></h3>
     <div class="pillars">
-      <div class="pillar panel"><svg viewBox="0 0 120 60" aria-hidden="true"><path class="li li-a" d="M8 54 Q52 -16 98 26"/><circle class="li-b" cx="100" cy="28" r="8"/></svg><h3>Padel</h3><p class="who"><span lang="fr">Rémy et 3 coachs de padel</span><span lang="de">Rémy und 3 Padel-Coaches</span></p>
+      <div class="pillar panel padel"><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg><h3>Padel</h3><p class="who"><span lang="fr">Rémy et 3 coachs de padel</span><span lang="de">Rémy und 3 Padel-Coaches</span></p>
         <ul><li><span lang="fr">Échauffement à refaire chez soi</span><span lang="de">Aufwärmen, das man zu Hause wiederholt</span></li><li><span lang="fr">Coaching en groupes de même niveau</span><span lang="de">Coaching in Gruppen mit gleichem Niveau</span></li><li><span lang="fr">Americano et tournoi de clôture</span><span lang="de">Americano und Abschlussturnier</span></li></ul></div>
-      <div class="pillar panel"><svg viewBox="0 0 120 60" aria-hidden="true"><polyline class="li li-r" points="6,54 40,16 58,34 82,6 114,54"/></svg><h3><span lang="fr">Force</span><span lang="de">Kraft</span></h3><p class="who">Mel &amp; Mathieu</p>
-        <ul><li><span lang="fr">Bouger juste, prévenir les blessures</span><span lang="de">Richtig bewegen, Verletzungen vorbeugen</span></li><li><span lang="fr">Récupération et sommeil</span><span lang="de">Erholung und Schlaf</span></li><li><span lang="fr">Gestion de la charge sur trois jours</span><span lang="de">Belastungssteuerung über drei Tage</span></li></ul></div>
-      <div class="pillar panel"><svg viewBox="0 0 120 60" aria-hidden="true"><path class="li li-w" d="M6 32 C18 20 30 44 42 32 S66 20 78 32 S102 44 114 32"/></svg><h3><span lang="fr">Récupération</span><span lang="de">Erholung</span></h3><p class="who"><span lang="fr">Rémy, thérapeute corporel</span><span lang="de">Rémy, Körpertherapeut</span></p>
-        <ul><li><span lang="fr">Massages express et taping au bord du terrain</span><span lang="de">Express-Massagen und Taping am Spielfeldrand</span></li><li><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></li><li><span lang="fr">Le mental de l'athlète</span><span lang="de">Mentaltraining</span></li></ul></div>
+      <div class="pillar panel corps"><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg><h3><span lang="fr">Corps</span><span lang="de">Körper</span></h3><p class="who"><span lang="fr">Mel, avec Mathieu</span><span lang="de">Mel, mit Mathieu</span></p>
+        <ul><li><span lang="fr">Bouger juste, prévenir les blessures</span><span lang="de">Richtig bewegen, Verletzungen vorbeugen</span></li><li><span lang="fr">Gestion de la charge sur trois jours</span><span lang="de">Belastungssteuerung über drei Tage</span></li><li><span lang="fr">Repas sains</span><span lang="de">Gesundes Essen</span></li></ul></div>
+      <div class="pillar panel esprit"><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg><h3><span lang="fr">Esprit</span><span lang="de">Geist</span></h3><p class="who"><span lang="fr">Rémy, thérapeute corporel</span><span lang="de">Rémy, Körpertherapeut</span></p>
+        <ul><li><span lang="fr">Le mental de l'athlète</span><span lang="de">Mentaltraining</span></li><li><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></li><li><span lang="fr">Massages express et taping</span><span lang="de">Express-Massagen und Taping</span></li><li><span lang="fr">Récupération et sommeil</span><span lang="de">Erholung und Schlaf</span></li></ul></div>
     </div>
     <p class="hint"><span lang="fr">Notre promesse, en mots justes&nbsp;: jouer plus fort, réduire le risque de blessure et mieux récupérer.</span><span lang="de">Unser Versprechen in ehrlichen Worten: stärker spielen, das Verletzungsrisiko senken und besser erholen.</span></p>
     <div class="gap">
@@ -584,30 +611,31 @@ button{font:inherit;color:inherit}
 <section class="view" data-v="programme">
   <div class="band"><div class="wrap">
     <div class="vhead"><div><h2><span lang="fr">Trois jours planifiés de A à Z</span><span lang="de">Drei Tage, von A bis Z geplant</span></h2><p class="lede"><span lang="fr">Un début calme le vendredi, le cœur de l'entraînement le samedi, la compétition le dimanche.</span><span lang="de">Ruhiger Start am Freitag, Trainingskern am Samstag, Wettkampf am Sonntag.</span></p></div><span class="pill"><span lang="fr">Pilote · 19–21 mars 2027</span><span lang="de">Pilot · 19.–21. März 2027</span></span></div>
+    <div class="plg" aria-label="Padel, Corps, Esprit"><span class="c"><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg>Padel</span><span class="c"><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg><span lang="fr">Corps</span><span lang="de">Körper</span></span><span class="c"><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg><span lang="fr">Esprit</span><span lang="de">Geist</span></span></div>
     <div class="days">
       <div class="day"><div class="dh"><h3><span lang="fr">Vendredi</span><span lang="de">Freitag</span></h3><span>Set 1</span></div>
         <ol class="sch">
           <li><time>13:00</time><div><b><span lang="fr">Accueil à la halle</span><span lang="de">Empfang in der Halle</span></b></div></li>
-          <li><time>13:00</time><div><b><span lang="fr">Bien s'échauffer pour le padel</span><span lang="de">Richtig aufwärmen für Padel</span></b><small><span lang="fr">30 min, à refaire chez soi</span><span lang="de">30 Min., auch für zu Hause</span></small></div></li>
-          <li class="key"><time>13:30</time><div><b>Americano</b><small><span lang="fr">1h30, changement de partenaire, formation des équipes</span><span lang="de">1,5 Std., Partnerwechsel, Teams für Samstag</span></small></div></li>
-          <li><time>15:00</time><div><b><span lang="fr">Le mental de l'athlète</span><span lang="de">Mentaltraining</span></b><small><span lang="fr">1h30, théorie courte et exercices pratiques</span><span lang="de">1,5 Std., kurze Theorie und Übungen</span></small></div></li>
+          <li><time>13:00</time><div><b><span lang="fr">Bien s'échauffer pour le padel</span><span lang="de">Richtig aufwärmen für Padel</span></b><small><span lang="fr">30 min, à refaire chez soi</span><span lang="de">30 Min., auch für zu Hause</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
+          <li><time>13:30</time><div><b>Americano</b><small><span lang="fr">1h30, changement de partenaire, formation des équipes</span><span lang="de">1,5 Std., Partnerwechsel, Teams für Samstag</span></small></div><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></li>
+          <li><time>15:00</time><div><b><span lang="fr">Le mental de l'athlète</span><span lang="de">Mentaltraining</span></b><small><span lang="fr">1h30, théorie courte et exercices pratiques</span><span lang="de">1,5 Std., kurze Theorie und Übungen</span></small></div><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></li>
           <li><time>16:30</time><div><b><span lang="fr">Check-in chez notre partenaire</span><span lang="de">Check-in beim Unterkunftspartner</span></b><small><span lang="fr">Repas du soir libre</span><span lang="de">Abendessen frei</span></small></div></li>
-          <li class="key"><time>19:00</time><div><b><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></b></div></li>
+          <li><time>19:00</time><div><b><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></b></div><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></li>
         </ol></div>
       <div class="day"><div class="dh"><h3><span lang="fr">Samedi</span><span lang="de">Samstag</span></h3><span>Set 2</span></div>
         <ol class="sch">
           <li><time><span lang="fr">Matin</span><span lang="de">Morgen</span></time><div><b><span lang="fr">Petit-déjeuner</span><span lang="de">Frühstück</span></b><small><span lang="fr">À l'hébergement partenaire</span><span lang="de">In der Partnerunterkunft</span></small></div></li>
-          <li class="key"><time>09:00</time><div><b><span lang="fr">Coaching padel</span><span lang="de">Padel-Coaching</span></b><small><span lang="fr">3 h, 3 coachs sur 3 terrains, massages express et taping</span><span lang="de">3 Std., 3 Coaches auf 3 Courts, Express-Massagen und Taping</span></small></div></li>
-          <li><time>12:00</time><div><b><span lang="fr">Déjeuner sain, tous ensemble</span><span lang="de">Gesundes Mittagessen, alle zusammen</span></b></div></li>
-          <li><time><span lang="fr">Après-midi</span><span lang="de">Nachmittag</span></time><div><b><span lang="fr">Studio, bloc 1&nbsp;: bouger juste</span><span lang="de">Studio, Block 1: richtig bewegen</span></b><small><span lang="fr">1h30 à 2h, prévention des blessures</span><span lang="de">1,5 bis 2 Std., Verletzungsprävention</span></small></div></li>
-          <li><time><span lang="fr">Après-midi</span><span lang="de">Nachmittag</span></time><div><b><span lang="fr">Studio, bloc 2&nbsp;: récupérer</span><span lang="de">Studio, Block 2: erholen</span></b><small><span lang="fr">1h30 à 2h, récupération et sommeil</span><span lang="de">1,5 bis 2 Std., Erholung und Schlaf</span></small></div></li>
+          <li><time>09:00</time><div><b><span lang="fr">Coaching padel</span><span lang="de">Padel-Coaching</span></b><small><span lang="fr">3 h, 3 coachs sur 3 terrains, massages express et taping</span><span lang="de">3 Std., 3 Coaches auf 3 Courts, Express-Massagen und Taping</span></small></div><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></li>
+          <li><time>12:00</time><div><b><span lang="fr">Déjeuner sain, tous ensemble</span><span lang="de">Gesundes Mittagessen, alle zusammen</span></b></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
+          <li><time><span lang="fr">Après-midi</span><span lang="de">Nachmittag</span></time><div><b><span lang="fr">Studio, bloc 1&nbsp;: bouger juste</span><span lang="de">Studio, Block 1: richtig bewegen</span></b><small><span lang="fr">1h30 à 2h, prévention des blessures</span><span lang="de">1,5 bis 2 Std., Verletzungsprävention</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
+          <li><time><span lang="fr">Après-midi</span><span lang="de">Nachmittag</span></time><div><b><span lang="fr">Studio, bloc 2&nbsp;: récupérer</span><span lang="de">Studio, Block 2: erholen</span></b><small><span lang="fr">1h30 à 2h, récupération et sommeil</span><span lang="de">1,5 bis 2 Std., Erholung und Schlaf</span></small></div><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></li>
           <li><time><span lang="fr">Soir</span><span lang="de">Abend</span></time><div><b><span lang="fr">Libre</span><span lang="de">Frei</span></b></div></li>
         </ol></div>
       <div class="day"><div class="dh"><h3><span lang="fr">Dimanche</span><span lang="de">Sonntag</span></h3><span>Set 3</span></div>
         <ol class="sch">
           <li><time><span lang="fr">Matin</span><span lang="de">Morgen</span></time><div><b><span lang="fr">Petit-déjeuner</span><span lang="de">Frühstück</span></b><small><span lang="fr">À l'hébergement partenaire</span><span lang="de">In der Partnerunterkunft</span></small></div></li>
-          <li class="key"><time>09:00</time><div><b><span lang="fr">Tournoi de clôture</span><span lang="de">Abschlussturnier</span></b><small><span lang="fr">Env. 3 h, massages express et taping</span><span lang="de">Ca. 3 Std., Express-Massagen und Taping</span></small></div></li>
-          <li><time>12:00</time><div><b><span lang="fr">Brunch sain de clôture</span><span lang="de">Gesunder Abschluss-Brunch</span></b><small><span lang="fr">Bilan et suite à la maison</span><span lang="de">Bilanz und wie es zu Hause weitergeht</span></small></div></li>
+          <li><time>09:00</time><div><b><span lang="fr">Tournoi de clôture</span><span lang="de">Abschlussturnier</span></b><small><span lang="fr">Env. 3 h, massages express et taping</span><span lang="de">Ca. 3 Std., Express-Massagen und Taping</span></small></div><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></li>
+          <li><time>12:00</time><div><b><span lang="fr">Brunch sain de clôture</span><span lang="de">Gesunder Abschluss-Brunch</span></b><small><span lang="fr">Bilan et suite à la maison</span><span lang="de">Bilanz und wie es zu Hause weitergeht</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
         </ol></div>
     </div>
     <p class="hint"><span lang="fr">Heures du dimanche indicatives.</span><span lang="de">Zeiten am Sonntag ungefähr.</span></p>
@@ -627,7 +655,7 @@ button{font:inherit;color:inherit}
     <div class="figs">
       <div class="fg hi"><b>12</b><span lang="fr">places par édition, 4 joueurs par terrain</span><span lang="de">Plätze pro Ausgabe, 4 pro Court</span></div>
       <div class="fg"><b>30–55</b><span lang="fr">ans, jouent 1 à 3 fois par semaine</span><span lang="de">Jahre, spielen 1- bis 3-mal pro Woche</span></div>
-      <div class="fg"><b class="nw">CHF 890</b><span lang="fr">par personne, édition fondateurs CHF 790, hébergement en plus</span><span lang="de">pro Person, Gründungsedition CHF 790, Unterkunft separat</span></div>
+      <div class="fg"><b><span lang="fr">2 nuits</span><span lang="de">2 Nächte</span></b><span lang="fr">chez notre partenaire, avec petit-déjeuner, tous au même endroit</span><span lang="de">beim Partner, mit Frühstück, alle am selben Ort</span></div>
     </div>
     <div class="who2" style="margin-top:16px">
       <div class="panel"><p class="lab"><span lang="fr">Qui participe</span><span lang="de">Wer teilnimmt</span></p>
@@ -680,7 +708,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="give">
         <div class="panel"><h3><span lang="fr">Ce que nous apportons</span><span lang="de">Was wir bringen</span></h3>
-          <ul class="ticks"><li><span lang="fr">Un groupe de 12 à 15 hôtes sportifs par édition</span><span lang="de">Eine Gruppe von 12 bis 15 sportlichen Gästen pro Ausgabe</span></li><li><span lang="fr">Des réservations faites directement chez vous</span><span lang="de">Buchungen direkt bei Ihnen</span></li><li><span lang="fr">Votre hôtel recommandé dans notre communication DE/FR</span><span lang="de">Ihr Hotel als Empfehlung in unserer Kommunikation DE/FR</span></li><li><span lang="fr">Des éditions répétées si le pilote réussit</span><span lang="de">Wiederkehrende Ausgaben, wenn der Pilot gelingt</span></li></ul></div>
+          <ul class="ticks"><li><span lang="fr">Un groupe de 12 hôtes sportifs par édition</span><span lang="de">Eine Gruppe von 12 sportlichen Gästen pro Ausgabe</span></li><li><span lang="fr">Des réservations faites directement chez vous</span><span lang="de">Buchungen direkt bei Ihnen</span></li><li><span lang="fr">Votre hôtel recommandé dans notre communication DE/FR</span><span lang="de">Ihr Hotel als Empfehlung in unserer Kommunikation DE/FR</span></li><li><span lang="fr">Des éditions répétées si le pilote réussit</span><span lang="de">Wiederkehrende Ausgaben, wenn der Pilot gelingt</span></li></ul></div>
         <div class="panel"><h3><span lang="fr">Ce que nous cherchons</span><span lang="de">Was wir suchen</span></h3>
           <ul class="ticks"><li><span lang="fr">Un contingent de chambres avec petit-déjeuner</span><span lang="de">Ein Zimmerkontingent mit Frühstück</span></li><li><span lang="fr">Un tarif de groupe et un lien ou code de réservation</span><span lang="de">Einen Gruppentarif und einen Buchungslink oder -code</span></li><li><span lang="fr">Des conditions d'annulation adaptées à notre date de décision</span><span lang="de">Stornobedingungen, die zu unserem Entscheidungsdatum passen</span></li><li><span lang="fr">En option&nbsp;: spa le vendredi soir, une salle, le déjeuner ou le brunch sain</span><span lang="de">Optional: Spa am Freitagabend, ein Raum, das gesunde Mittagessen oder der Brunch</span></li></ul></div>
       </div>
@@ -706,24 +734,43 @@ button{font:inherit;color:inherit}
       <li><time><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></time><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></li>
       <li><time><span lang="fr">Ensuite</span><span lang="de">Danach</span></time><span lang="fr">Bilan commun et éditions suivantes</span><span lang="de">Gemeinsame Bilanz und weitere Ausgaben</span></li>
     </ol>
+    <div class="cta-end"><a class="btn" href="#equipe"><span lang="fr">Écrire une demande</span><span lang="de">Anfrage schreiben</span></a></div>
   </div></div>
 </section>
 
 <!-- ÉQUIPE -->
 <section class="view" data-v="equipe">
   <div class="band"><div class="wrap">
-    <div class="vhead"><div><h2><span lang="fr">Trois profils, un même but</span><span lang="de">Drei Profile, ein Ziel</span></h2><p class="lede"><span lang="fr">Le jeu, le corps et la récupération, chacun dans son métier.</span><span lang="de">Spiel, Körper und Erholung, jede Person in ihrem Fach.</span></p></div></div>
+    <div class="vhead"><div><h2><span lang="fr">Trois profils, un même but</span><span lang="de">Drei Profile, ein Ziel</span></h2><p class="lede"><span lang="fr">Le jeu, le corps et l'esprit, chacun dans son métier.</span><span lang="de">Spiel, Körper und Geist, jede Person in ihrem Fach.</span></p></div></div>
     <div class="team">
       <div class="mem panel"><div class="av" style="background:var(--acc)">R</div><h3>Rémy</h3><p class="role"><span lang="fr">Padel et récupération</span><span lang="de">Padel und Erholung</span></p>
         <ul><li><span lang="fr">Joueur de padel</span><span lang="de">Padelspieler</span></li><li><span lang="fr">Thérapeute corporel&nbsp;: massages, taping, shiatsu dans l'eau</span><span lang="de">Körpertherapeut: Massagen, Taping, Shiatsu im Wasser</span></li><li><span lang="fr">Coordination, partenaires, communication</span><span lang="de">Koordination, Partner, Kommunikation</span></li></ul></div>
       <div class="mem panel"><div class="av" style="background:var(--sup)">M</div><h3>Mel</h3><p class="role"><span lang="fr">Préparation physique et nutrition</span><span lang="de">Athletik und Ernährung</span></p>
-        <ul><li><span lang="fr">Responsable de tout le volet physique, le pilier de la force</span><span lang="de">Verantwortlich für den ganzen körperlichen Teil, der Pfeiler für Kraft</span></li><li><span lang="fr">Coaching nutritionnel</span><span lang="de">Ernährungscoaching</span></li><li><span lang="fr">Propriétaire du studio <a href="https://www.feelitfit.ch/" target="_blank" rel="noopener">Feel it Fit</a> à&nbsp;Sion</span><span lang="de">Inhaberin des Studios <a href="https://www.feelitfit.ch/" target="_blank" rel="noopener">Feel it Fit</a> in&nbsp;Sion</span></li></ul></div>
+        <ul><li><span lang="fr">Responsable de tout le volet physique, le pilier Corps</span><span lang="de">Verantwortlich für den ganzen körperlichen Teil, der Pfeiler Körper</span></li><li><span lang="fr">Coaching nutritionnel</span><span lang="de">Ernährungscoaching</span></li><li><span lang="fr">Propriétaire du studio <a href="https://www.feelitfit.ch/" target="_blank" rel="noopener">Feel it Fit</a> à&nbsp;Sion</span><span lang="de">Inhaberin des Studios <a href="https://www.feelitfit.ch/" target="_blank" rel="noopener">Feel it Fit</a> in&nbsp;Sion</span></li></ul></div>
       <div class="mem panel"><div class="av" style="background:var(--paper);border:2px solid var(--line)">M</div><h3>Mathieu</h3><p class="role"><span lang="fr">Assistant coach sportif, Sion</span><span lang="de">Assistenz-Sportcoach, Sion</span></p>
         <ul><li><span lang="fr">Marketing et vente</span><span lang="de">Marketing und Verkauf</span></li><li><span lang="fr">Réseaux sociaux</span><span lang="de">Social Media</span></li></ul></div>
     </div>
     <p class="hint"><span lang="fr">Avec 3 coachs de padel de notre halle partenaire le samedi.</span><span lang="de">Am Samstag mit 3 Padel-Coaches unserer Partnerhalle.</span></p>
-    <div class="contact"><div><p class="g"><span lang="fr">On en parle&nbsp;?</span><span lang="de">Sprechen wir darüber?</span></p><p class="gs"><span lang="fr">Coordination et partenariats&nbsp;: Rémy</span><span lang="de">Koordination und Partnerschaften: Rémy</span></p></div>
-      <a class="btn" href="#partenariat"><span lang="fr">Voir le partenariat</span><span lang="de">Zur Partnerschaft</span><svg class="ic"><use href="#i-r"/></svg></a></div>
+    <div class="taskcard" id="leadBox">
+      <div><h3><span lang="fr">Parlons-en</span><span lang="de">Sprechen wir darüber</span></h3></div>
+      <form id="leadForm" class="lform">
+        <label for="ldName"><span lang="fr">Nom</span><span lang="de">Name</span></label>
+        <input id="ldName" name="name" type="text" required maxlength="120" autocomplete="name">
+        <label for="ldOrg"><span lang="fr">Organisation</span><span lang="de">Organisation</span></label>
+        <input id="ldOrg" name="organisation" type="text" maxlength="160" autocomplete="organization">
+        <label for="ldRole"><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></label>
+        <select id="ldRole" name="role"><option value="padel"></option><option value="hotel"></option><option value="sponsor"></option><option value="autre"></option></select>
+        <label for="ldMail"><span lang="fr">E-mail</span><span lang="de">E-Mail</span></label>
+        <input id="ldMail" name="email" type="email" required maxlength="200" autocomplete="email">
+        <label for="ldMsg"><span lang="fr">Message</span><span lang="de">Nachricht</span></label>
+        <textarea id="ldMsg" name="message" required maxlength="2000"></textarea>
+        <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="leadBtn"><span lang="fr">Envoyer la demande</span><span lang="de">Anfrage senden</span></button>
+        <p class="fine"><span lang="fr">Nous utilisons vos données uniquement pour vous répondre.</span><span lang="de">Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.</span></p>
+        <p class="msg err" id="leadErr" role="alert" hidden><span lang="fr">Envoi impossible. Réessayez dans un instant.</span><span lang="de">Senden nicht möglich. Bitte versuchen Sie es gleich nochmals.</span></p>
+      </form>
+      <p class="leadok" id="leadOk" role="status" hidden><span lang="fr">Merci&#8239;! Nous vous répondons rapidement.</span><span lang="de">Danke! Wir melden uns rasch bei Ihnen.</span></p>
+    </div>
   </div></div>
 </section>
 
@@ -764,6 +811,7 @@ button{font:inherit;color:inherit}
     </div>
 
     <div id="tApp" hidden>
+      <div id="tLeads" class="tleads"></div>
       <div class="tsum" id="tSum"></div>
       <div class="tbar" id="tBar"></div>
       <div id="tList" class="tlist" aria-live="polite"></div>
@@ -882,7 +930,7 @@ function buildNav(){
  $$('[data-lseg]').forEach(el=>el.innerHTML='<button type="button" data-lang="fr">FR</button><button type="button" data-lang="de">DE</button>');
 }
 function setLang(l){st.l=l;root.dataset.l=l;root.lang=l;$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));save();show(true);document.dispatchEvent(new CustomEvent('langchange'))}
-function setP(p){st.p=p;root.dataset.p=p;$$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===p));save()}
+function setP(p){st.p=p;root.dataset.p=p;if(typeof leadSync==='function')leadSync();$$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===p));save()}
 function setPres(on){st.pres=on;root.classList.toggle('pres',on);$$('[data-pres]').forEach(b=>b.innerHTML=on?'<span lang="fr">Quitter la présentation</span><span lang="de">Präsentation beenden</span>':'<span lang="fr">Mode présentation</span><span lang="de">Präsentationsmodus</span>');save();buildPn();if(on&&['#taches','#marque'].includes(location.hash))location.hash='accueil';else show(true)}
 
 function sceneAlpin(){
@@ -989,6 +1037,43 @@ function lumB(h){const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&25
 function ratioB(a,b){const x=lumB(a),y=lumB(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
 function onAccB(p){return ratioB(p.c.acc[0],p.c.ink[0])>=ratioB(p.c.acc[0],p.c.paper[0])?p.c.ink[0]:p.c.paper[0]}
 function biB(a){return '<span lang="fr">'+a[0]+'</span><span lang="de">'+a[1]+'</span>'}
+
+/* Formulaire de demande */
+function leadSync(){
+ const r=$('#ldRole');if(!r)return;
+ const L={padel:['Centre de padel','Padelhalle'],hotel:['Hôtel','Hotel'],sponsor:['Sponsor','Sponsor'],autre:['Autre','Andere']};
+ const i=st.l==='de'?1:0;
+ [...r.options].forEach(o=>{o.textContent=L[o.value][i]});
+ if(!r.dataset.touched)r.value=['padel','hotel','sponsor'].includes(st.p)?st.p:'autre';
+}
+function leadClient(){
+ return new Promise(res=>{let n=0;(function t(){
+  if(window.retreatClient)return res(window.retreatClient);
+  if(window.supabase&&window.RETREAT_SUPABASE&&n>=10){const c=window.RETREAT_SUPABASE;return res(window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}))}
+  if(n++>30)return res(null);setTimeout(t,100)})()});
+}
+(function(){
+ const f=$('#leadForm');if(!f)return;
+ $('#ldRole').addEventListener('change',e=>{e.target.dataset.touched='1'});
+ document.addEventListener('langchange',leadSync);
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('#leadBtn'),err=$('#leadErr'),ok=$('#leadOk'),fr=btn.innerHTML;
+  err.hidden=true;
+  if(f.elements.website.value){f.hidden=true;ok.hidden=false;return}
+  btn.disabled=true;btn.innerHTML=biB(['Envoi…','Wird gesendet…']);
+  let fail=false;
+  try{
+   const c=await leadClient();if(!c)throw 0;
+   const v=k=>f.elements[k].value.trim();
+   const {error}=await c.from('retreat_leads').insert({name:v('name'),organisation:v('organisation')||null,role:f.elements.role.value,email:v('email'),message:v('message'),lang:st.l});
+   if(error)throw error;
+  }catch(x){fail=true}
+  btn.disabled=false;btn.innerHTML=fr;
+  if(fail){err.hidden=false;return}
+  f.hidden=true;ok.hidden=false;
+ });
+})();
 function badgeB(v,need){if(v>=4.5)return '<span class="ok2">OK</span>';if(v>=3)return '<span class="mid2">'+(need==='g'?'OK':biB(['Grands titres','Grosse Titel']))+'</span>';return '<span class="bad2">'+biB(['Trop faible','Zu schwach'])+'</span>'}
 function useB(id){return '<svg viewBox="0 0 300 250" aria-hidden="true"><use href="#'+id+'" width="300" height="250"/></svg>'}
 function palVars(p){const c=p.c;return '--ink:'+c.ink[0]+';--acc:'+c.acc[0]+';--sup:'+c.sup[0]+';--paper:'+c.paper[0]+';--onacc:'+onAccB(p)+';--acct:'+p.t}
@@ -1032,7 +1117,7 @@ function renderBrand(){
   +'<div class="acts2"><button class="btn" type="button" data-apal="'+p.id+'"></button></div></article>'}).join('');
  $('#fonts').innerHTML=FONTS.map(f=>'<article class="fc" data-fc="'+f.id+'"><div class="pal-h"><h3>'+f.n+'</h3>'+(f.cur?tag(['actuelle','aktuell']):'')+'</div><p class="fd" style="font-family:'+f.d+'">'+biB(['Trois jours. Trois sets.','Drei Tage. Drei Sätze.'])+'</p><p class="ft" style="font-family:'+f.t+'">'+biB(['Un week-end pour jouer plus fort, réduire le risque de blessure et mieux récupérer.','Ein Wochenende, um stärker zu spielen, das Verletzungsrisiko zu senken und besser zu erholen.'])+'</p><p class="fn">'+f.fn+' · SIL OFL 1.1</p><p>'+biB(f.x)+'</p><div class="acts2"><button class="btn" type="button" data-afont="'+f.id+'"></button></div></article>').join('');
  $('#logos').innerHTML=LOGOS.map(L=>{const s=useB('lg-'+L.id);
-  return '<article class="lg" data-lc="'+L.id+'"><div class="lg-main">'+s+'<div><b>'+(L.id==='vivant'?'':'3 ')+'SET RETREAT</b><small>'+biB(['Padel · Force · Récupération','Padel · Kraft · Erholung'])+'</small></div></div>'
+  return '<article class="lg" data-lc="'+L.id+'"><div class="lg-main">'+s+'<div><b>'+(L.id==='vivant'?'':'3 ')+'SET RETREAT</b><small>'+biB(['Padel · Corps · Esprit','Padel · Körper · Geist'])+'</small></div></div>'
   +'<div class="lg-row"><figure class="lt">'+s+'<figcaption>'+biB(['Fond clair','Heller Grund'])+'</figcaption></figure><figure class="mn">'+s+'<figcaption>'+biB(['Une couleur','Einfarbig'])+'</figcaption></figure><figure class="px">'+s+'<figcaption>24&nbsp;px</figcaption></figure><figure class="ap"><span>'+s+'</span><figcaption>'+biB(['Icône','App-Icon'])+'</figcaption></figure></div>'
   +'<div class="lg-b"><div class="pal-h"><h3>'+biB(L.n)+'</h3>'+(L.cur?tag(['actuel','aktuell']):'')+'</div><p>'+biB(L.d)+'</p><div class="acts2"><button class="btn" type="button" data-alogo="'+L.id+'"></button></div></div></article>'}).join('');
  markBrand();
@@ -1130,7 +1215,7 @@ if(!LOGOS.some(L=>L.id===st.logo))st.logo='vivant';
 root.dataset.ver=st.ver;injectLogos();renderBrand();applyPal(st.pal||'thermal');applyLogo(st.logo);applyFont(st.font||'match');vvInit();
 
 buildNav();scene();countdown();
-root.dataset.l=st.l;root.lang=st.l;setP(st.p);
+root.dataset.l=st.l;root.lang=st.l;setP(st.p);leadSync();
 $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===st.l));
 root.classList.toggle('pres',st.pres);root.classList.toggle('team',!!st.team);save();
 $$('[data-pres]').forEach(b=>b.innerHTML=st.pres?'<span lang="fr">Quitter la présentation</span><span lang="de">Präsentation beenden</span>':'<span lang="fr">Mode présentation</span><span lang="de">Präsentationsmodus</span>');

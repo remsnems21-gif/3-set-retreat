@@ -15,6 +15,7 @@
       badLogin: "E-mail ou mot de passe incorrect.", needBoth: "Indique ton e-mail et ton mot de passe.", needEmail: "Indique d'abord ton e-mail.",
       resetSent: "Si ce compte existe, un e-mail de réinitialisation est parti.", pwShort: "Au moins 10 caractères.", pwDiff: "Les deux mots de passe ne correspondent pas.",
       pwOk: "Mot de passe enregistré.", needTitle: "Indique la tâche.", fail: "Échec, réessaie. ", offline: "Connexion à la base impossible.",
+      leads: "Demandes de partenaires", handled: "Traitée", noLeads: "Aucune demande pour l'instant.", roles: { padel: "Centre de padel", hotel: "Hôtel", sponsor: "Sponsor", autre: "Autre" },
       foot: (n, m) => n + " tâches au total · " + m + " affichées · mise à jour en direct", updated: "modifié", grpLate: "En retard", grpWeek: "Cette semaine et la suivante", grpLater: "Plus tard", grpNone: "Sans date", grpDone: "Faites"
     },
     de: {
@@ -26,6 +27,7 @@
       badLogin: "E-Mail oder Passwort falsch.", needBoth: "Bitte E-Mail und Passwort eingeben.", needEmail: "Bitte zuerst die E-Mail eingeben.",
       resetSent: "Falls das Konto existiert, ist eine E-Mail zum Zurücksetzen unterwegs.", pwShort: "Mindestens 10 Zeichen.", pwDiff: "Die beiden Passwörter stimmen nicht überein.",
       pwOk: "Passwort gespeichert.", needTitle: "Bitte die Aufgabe eingeben.", fail: "Fehlgeschlagen, bitte nochmals. ", offline: "Keine Verbindung zur Datenbank.",
+      leads: "Partneranfragen", handled: "Erledigt", noLeads: "Noch keine Anfragen.", roles: { padel: "Padelhalle", hotel: "Hotel", sponsor: "Sponsor", autre: "Andere" },
       foot: (n, m) => n + " Pendenzen total · " + m + " angezeigt · live aktualisiert", updated: "geändert", grpLate: "Überfällig", grpWeek: "Diese und nächste Woche", grpLater: "Später", grpNone: "Ohne Datum", grpDone: "Erledigt"
     }
   };
@@ -40,7 +42,7 @@
   const opts = (list, sel) => list.map((v) => '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(lbl(v)) + "</option>").join("");
 
   const el = { auth: $("#tAuth"), pw: $("#tPw"), pending: $("#tPending"), app: $("#tApp"), user: $("#tUser") };
-  let client = null, me = null, members = {}, tasks = [], since = null, channel = null, needPw = false, editing = null, delArmed = false, booted = false;
+  let leads = [], leadOpen = 0, client = null, me = null, members = {}, tasks = [], since = null, channel = null, needPw = false, editing = null, delArmed = false, booted = false;
   const f = { st: "open", owner: "", cat: "", q: "", mine: false, news: false, late: false };
 
   let tt;
@@ -60,6 +62,7 @@
   if (flow || flowErr) setTimeout(() => { if (location.hash.slice(1) !== "taches") location.hash = "taches"; }, 50);
   if (flowErr) msg("#lMsg", flowErr, true);
 
+  window.retreatClient = client;
   client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") needPw = true;
     setTimeout(() => onSession(session), 0);
@@ -93,6 +96,28 @@
     if (error) { toast(t("offline")); return; }
     tasks = data || [];
     render();
+    loadLeads();
+  }
+  async function loadLeads() {
+    const r = await client.from("retreat_leads").select("*").order("created_at", { ascending: false }).limit(20);
+    if (r.error) return;
+    leads = r.data || [];
+    const c = await client.from("retreat_leads").select("id", { count: "exact", head: true }).eq("handled", false);
+    leadOpen = c.error || c.count == null ? leads.filter((x) => !x.handled).length : c.count;
+    renderLeads();
+  }
+  function renderLeads() {
+    const box = $("#tLeads"); if (!box) return;
+    const items = leads.map((x) => '<article class="lead-i' + (x.handled ? " done" : "") + '"><div><b>' + esc(x.name) + "</b>" + (x.organisation ? " · " + esc(x.organisation) : "") + (x.role ? " · " + esc(T[lang()].roles[x.role] || x.role) : "") +
+      "<br><small>" + esc(fmtWhen(x.created_at)) + ' · <a href="mailto:' + esc(x.email) + '">' + esc(x.email) + "</a></small><p>" + esc(x.message) + "</p></div>" +
+      '<label><input type="checkbox" data-lead="' + x.id + '"' + (x.handled ? " checked" : "") + "> " + esc(t("handled")) + "</label></article>").join("");
+    box.innerHTML = "<h3>" + esc(t("leads")) + " · " + leadOpen + "</h3>" + (items || '<p class="empty">' + esc(t("noLeads")) + "</p>");
+  }
+  async function setHandled(id, v) {
+    const x = leads.find((y) => y.id === id); if (!x) return;
+    x.handled = v; leadOpen += v ? -1 : 1; renderLeads();
+    const { error } = await client.from("retreat_leads").update({ handled: v }).eq("id", id);
+    if (error) { x.handled = !v; leadOpen += v ? 1 : -1; renderLeads(); toast(t("fail")); }
   }
   function startLive() {
     if (channel) return;
@@ -268,6 +293,7 @@
   });
   document.addEventListener("change", (e) => {
     const s = e.target;
+    if (s.dataset && s.dataset.lead) { setHandled(Number(s.dataset.lead), s.checked); return; }
     if (s.classList.contains("stsel")) { setStatus(Number(s.dataset.id), s.value); return; }
     if (s.id === "fOwner") { f.owner = s.value; renderList(); }
     if (s.id === "fCat") { f.cat = s.value; renderList(); }
@@ -276,6 +302,6 @@
   $("#tForm").addEventListener("submit", saveEditor);
   $("#tModal").addEventListener("click", (e) => { if (e.target.id === "tModal") closeEditor(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#tModal").hidden) closeEditor(); });
-  document.addEventListener("langchange", () => { if (me) { render(); el.user.querySelector("span").innerHTML = esc(t("hello")) + " <b>" + esc(me.name) + "</b>"; $("#pwBtn").textContent = t("pwBtn"); $("#logoutBtn").textContent = t("logout"); } });
+  document.addEventListener("langchange", () => { if (me) { render(); renderLeads(); el.user.querySelector("span").innerHTML = esc(t("hello")) + " <b>" + esc(me.name) + "</b>"; $("#pwBtn").textContent = t("pwBtn"); $("#logoutBtn").textContent = t("logout"); } });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && me) load(); });
 })();
