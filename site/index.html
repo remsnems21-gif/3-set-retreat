@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10262E">
 <title>3 SET RETREAT Pitch</title>
+<meta name="description" content="Un retreat de padel de trois jours pour joueuses et joueurs confirmés, en Valais central. Padel, corps et esprit réunis en un week-end.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3 SET RETREAT">
+<meta property="og:description" content="Un retreat de padel de trois jours pour joueuses et joueurs confirmés, en Valais central. Padel, corps et esprit réunis en un week-end.">
+<meta property="og:url" content="https://remsnems21-gif.github.io/3-set-retreat/">
+<meta property="og:image" content="https://remsnems21-gif.github.io/3-set-retreat/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap">
@@ -22,8 +33,9 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:color-mix(in srgb,var(--ink) 80%,#000);--fg:var(--paper)}
 :root[data-l=fr] [lang=de],:root[data-l=de] [lang=fr]{display:none!important}
 :root[data-p=padel] [data-p]:not([data-p=padel]),:root[data-p=hotel] [data-p]:not([data-p=hotel]),:root[data-p=sponsor] [data-p]:not([data-p=sponsor]){display:none!important}
-:root.pres .int{display:none!important}
-:root.pres .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+:root.pres .int,:root:not(.team) .int{display:none!important}
+:root.team:not(.pres) .tabs .nt{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:16px/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -61,7 +73,7 @@ button{font:inherit;color:inherit}
 .top .t{flex:1;font:600 18px/1 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .seg button{min-height:36px;padding:4px 10px;font-size:13px}
 .iconbtn{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--pline)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--ink);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--pline)}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;border:0;background:none;color:var(--pmut);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
 .tabs [aria-current=page]{color:var(--paper)}
 .tabs [aria-current=page] .ic{color:var(--acc)}
@@ -69,6 +81,10 @@ button{font:inherit;color:inherit}
 .sheet{transition:opacity 200ms var(--ease-out),display 200ms allow-discrete}
 .sheet[hidden]{display:none;opacity:0;transition-duration:150ms}
 @starting-style{.sheet{opacity:0}}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.lbtn{color:var(--pmut);flex:none}
+.lbtn .ic{width:20px;height:20px}
+@media(hover:hover) and (pointer:fine){.lbtn:hover{background:color-mix(in srgb,var(--paper) 10%,var(--ink));color:var(--paper)}}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 @media(max-width:899px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.top{display:flex}.tabs{display:grid}main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 /* views */
@@ -82,7 +98,7 @@ button{font:inherit;color:inherit}
 .pill{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border-radius:999px;background:var(--panel2);font-size:14px;font-weight:500;white-space:nowrap}
 .sub{font-size:26px;margin:40px 0 16px}
 .hint{font-size:14px;color:var(--mut);margin-top:10px;max-width:70ch}
-.src{font-size:13px;color:var(--mut);margin-top:8px}
+.src{font-size:14px;color:var(--mut);margin-top:8px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .lab{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:var(--onacc);font-weight:700;cursor:pointer;text-decoration:none}
@@ -450,7 +466,7 @@ button{font:inherit;color:inherit}
 
 <div class="app">
 <aside class="side">
-  <a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a>
+  <div class="bh"><a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a><button class="iconbtn lbtn" data-anim type="button"></button></div>
   <nav class="nav" id="nav" aria-label="Menu"></nav>
   <div class="ctl">
     <p><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></p>
@@ -460,7 +476,6 @@ button{font:inherit;color:inherit}
   </div>
   <div class="sidefoot">
     <button class="btn ghost" data-pres type="button"></button>
-    <button class="btn ghost" data-anim type="button"></button>
     <p class="int"><span lang="fr">Le mode présentation masque la partie interne. Flèches ← → pour avancer.</span><span lang="de">Der Präsentationsmodus blendet den internen Teil aus. Pfeiltasten ← → zum Blättern.</span></p>
   </div>
 </aside>
@@ -515,7 +530,7 @@ button{font:inherit;color:inherit}
 <!-- CONCEPT -->
 <section class="view" data-v="concept">
   <div class="band"><div class="wrap">
-    <div class="vhead"><div><h2><span lang="fr">Le padel explose, les blessures aussi</span><span lang="de">Padel boomt, die Verletzungen auch</span></h2><p class="lede"><span lang="fr">La plupart viennent de la surcharge, et la surcharge se prévient.</span><span lang="de">Die meisten entstehen durch Überlastung, und Überlastung lässt sich vorbeugen.</span></p></div></div>
+    <div class="vhead"><div><h2><span lang="fr">Le padel explose. Le corps doit suivre.</span><span lang="de">Padel boomt. Der Körper muss mithalten.</span></h2><p class="lede"><span lang="fr">La plupart viennent de la surcharge, et la surcharge se prévient.</span><span lang="de">Die meisten entstehen durch Überlastung, und Überlastung lässt sich vorbeugen.</span></p></div></div>
     <div class="prob">
       <div>
         <p class="bignum">58&nbsp;%</p>
@@ -525,7 +540,7 @@ button{font:inherit;color:inherit}
           <div><b>8 / 1’000 h</b><span lang="fr">blessures en match</span><span lang="de">Verletzungen im Match</span></div>
           <div><b>40–95&nbsp;%</b><span lang="fr">des joueurs touchés un jour</span><span lang="de">der Spielenden irgendwann betroffen</span></div>
         </div>
-        <p class="src"><span lang="fr">Sources</span><span lang="de">Quellen</span>: PMC 2025 (Portugal) · Dahmen et al., BMJ Open Sport &amp; Exercise Medicine 2023</p>
+        <p class="src"><span lang="fr">Sources&#8239;:</span><span lang="de">Quellen:</span> PMC 2025 (Portugal) · Dahmen et al., BMJ Open Sport &amp; Exercise Medicine 2023</p>
       </div>
       <div class="bodyfig panel">
         <svg viewBox="0 0 250 340" role="img" aria-label="Padel">
@@ -559,7 +574,7 @@ button{font:inherit;color:inherit}
     </div>
     <p class="hint"><span lang="fr">Notre promesse, en mots justes&nbsp;: jouer plus fort, réduire le risque de blessure et mieux récupérer.</span><span lang="de">Unser Versprechen in ehrlichen Worten: stärker spielen, das Verletzungsrisiko senken und besser erholen.</span></p>
     <div class="gap">
-      <div><p class="g"><span lang="fr">Personne ne réunit padel, prévention, mental, récupération et repas sains en un week-end.</span><span lang="de">Niemand vereint Padel, Prävention, Mentaltraining, Erholung und gesundes Essen an einem Wochenende.</span></p><p class="gs"><span lang="fr">Les camps existants vendent surtout du jeu et du fun.</span><span lang="de">Bestehende Camps verkaufen vor allem Spiel und Spass.</span></p></div>
+      <div><p class="g"><span lang="fr">Personne ne réunit padel, prévention, mental, récupération et repas sains en un week-end.</span><span lang="de">Niemand vereint Padel, Prävention, Mentaltraining, Erholung und gesundes Essen an einem Wochenende.</span></p><p class="gs"><span lang="fr">Un week-end qui relie le jeu, le corps et l'esprit.</span><span lang="de">Ein Wochenende, das Spiel, Körper und Geist verbindet.</span></p></div>
       <a class="btn" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Zum Programm</span><svg class="ic"><use href="#i-r"/></svg></a>
     </div>
   </div></div>
@@ -608,7 +623,7 @@ button{font:inherit;color:inherit}
 <!-- PARTICIPANTS -->
 <section class="view" data-v="participants">
   <div class="band"><div class="wrap">
-    <div class="vhead"><div><h2><span lang="fr">Pour joueurs confirmés, pas pour débutants</span><span lang="de">Für erfahrene Spielende, nicht für Anfänger</span></h2><p class="lede"><span lang="fr">Un petit groupe de même niveau, qui veut progresser et jouer longtemps sans douleur.</span><span lang="de">Eine kleine Gruppe auf ähnlichem Niveau, die Fortschritte machen und lange schmerzfrei spielen will.</span></p></div></div>
+    <div class="vhead"><div><h2><span lang="fr">Pour joueurs confirmés, pas pour débutants</span><span lang="de">Für erfahrene Spielende, nicht für Anfängerinnen und Anfänger</span></h2><p class="lede"><span lang="fr">Un petit groupe de même niveau, qui veut progresser et jouer longtemps sans douleur.</span><span lang="de">Eine kleine Gruppe auf ähnlichem Niveau, die Fortschritte machen und lange schmerzfrei spielen will.</span></p></div></div>
     <div class="figs">
       <div class="fg hi"><b>12</b><span lang="fr">places par édition, 4 joueurs par terrain</span><span lang="de">Plätze pro Ausgabe, 4 pro Court</span></div>
       <div class="fg"><b>30–55</b><span lang="fr">ans, jouent 1 à 3 fois par semaine</span><span lang="de">Jahre, spielen 1- bis 3-mal pro Woche</span></div>
@@ -787,6 +802,7 @@ button{font:inherit;color:inherit}
 
 <nav class="tabs" aria-label="Menu">
   <a href="#accueil" data-v="accueil"><svg class="ic"><use href="#i-home"/></svg><span lang="fr">Accueil</span><span lang="de">Start</span></a>
+  <a href="#concept" data-v="concept" class="nt"><svg class="ic"><use href="#i-concept"/></svg><span lang="fr">Concept</span><span lang="de">Konzept</span></a>
   <a href="#programme" data-v="programme"><svg class="ic"><use href="#i-prog"/></svg><span lang="fr">Programme</span><span lang="de">Programm</span></a>
   <a href="#partenariat" data-v="partenariat"><svg class="ic"><use href="#i-hand"/></svg><span lang="fr">Partenariat</span><span lang="de">Partner</span></a>
   <a href="#taches" data-v="taches" class="int"><svg class="ic"><use href="#i-check"/></svg><span lang="fr">Tâches</span><span lang="de">Pendenzen</span></a>
@@ -794,13 +810,12 @@ button{font:inherit;color:inherit}
 </nav>
 
 <div class="sheet" id="sheet" hidden>
-  <div class="sheet-h"><a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a><button class="iconbtn" id="closeBtn" type="button" aria-label="×"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-h"><div class="bh"><a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a><button class="iconbtn lbtn" data-anim type="button"></button></div><button class="iconbtn" id="closeBtn" type="button" aria-label="×"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <nav class="nav" id="nav2" aria-label="Menu"></nav>
   <div class="ctl" style="margin-top:12px">
     <p><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></p>
     <div class="seg" data-pseg></div>
     <button class="btn ghost" data-pres type="button" style="margin-top:8px"></button>
-    <button class="btn ghost" data-anim type="button" style="margin-top:8px"></button>
   </div>
 </div>
 
@@ -848,9 +863,14 @@ const root=document.documentElement;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let st={l:'fr',p:'padel',pres:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...st,...s}}catch(e){}
+{const q=new URLSearchParams(location.search),h=location.hash.slice(1);
+ if(['padel','hotel','sponsor'].includes(q.get('p')))st.p=q.get('p');
+ if(['fr','de'].includes(q.get('l')))st.l=q.get('l');
+ if(q.has('team')||h==='taches'||h==='marque')st.team=true}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const names=VIEWS.map(x=>x.v);
-function visible(){return VIEWS.filter(x=>!(st.pres&&x.g===2))}
+function intOff(){return st.pres||!st.team}
+function visible(){return VIEWS.filter(x=>!(intOff()&&x.g===2))}
 
 function buildNav(){
  const html=VIEWS.map((x,k)=>{const gh=(k===0||VIEWS[k-1].g!==x.g)?'<p class="grp'+(x.g===2?' int':'')+'"><span lang="fr">'+GROUPS[x.g].fr+'</span><span lang="de">'+GROUPS[x.g].de+'</span></p>':'';
@@ -893,7 +913,7 @@ function buildPn(){
 }
 function show(keep){
  let v=location.hash.slice(1);
- if(!names.includes(v)||(st.pres&&VIEWS.find(y=>y.v===v).g===2))v='accueil';
+ if(!names.includes(v)||(intOff()&&VIEWS.find(y=>y.v===v).g===2))v='accueil';
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  $$('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const x=VIEWS.find(y=>y.v===v);$('#topTitle').textContent=x[st.l];
@@ -1085,7 +1105,8 @@ function vvSync(){if(vvWant()&&!vvRun){vvRun=true;vvT0=performance.now();request
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!vvRun||vvBack)return;const now=performance.now();
  vvT0=vvM===1?now:vvM===0?now-3100:now-(2200+(1-vvM)*900)});
 function vvSet(on,init){vvOn=on;if(!init){st.anim=on;save()}vvSync();
- $$('[data-anim]').forEach(b=>{b.innerHTML=on?biB(['Arrêter l’animation du logo','Logo-Animation anhalten']):biB(['Animer le logo','Logo animieren'])})}
+ $$('[data-anim]').forEach(b=>{const t=on?biB(['Arrêter l’animation du logo','Logo-Animation anhalten']):biB(['Animer le logo','Logo animieren']);
+  if(b.classList.contains('lbtn'))b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(on?'M8 5v14M16 5v14':'M8 5l11 7-11 7z')+'"/></svg><span class="sr">'+t+'</span>';else b.innerHTML=t})}
 function vvInit(){const r=matchMedia('(prefers-reduced-motion: reduce)').matches;vvSet(st.anim===undefined?!r:!!st.anim,true)}
 function sceneVivant(){
  $('#scene').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="480" style="fill:var(--ink)"/>'
@@ -1111,7 +1132,7 @@ root.dataset.ver=st.ver;injectLogos();renderBrand();applyPal(st.pal||'thermal');
 buildNav();scene();countdown();
 root.dataset.l=st.l;root.lang=st.l;setP(st.p);
 $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===st.l));
-root.classList.toggle('pres',st.pres);
+root.classList.toggle('pres',st.pres);root.classList.toggle('team',!!st.team);save();
 $$('[data-pres]').forEach(b=>b.innerHTML=st.pres?'<span lang="fr">Quitter la présentation</span><span lang="de">Präsentation beenden</span>':'<span lang="fr">Mode présentation</span><span lang="de">Präsentationsmodus</span>');
 buildPn();show();
 addEventListener('hashchange',()=>show());
