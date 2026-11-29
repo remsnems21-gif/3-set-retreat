@@ -35,6 +35,8 @@
 :root[data-p=padel] [data-p]:not([data-p=padel]),:root[data-p=hotel] [data-p]:not([data-p=hotel]),:root[data-p=sponsor] [data-p]:not([data-p=sponsor]){display:none!important}
 :root.pres .int,:root:not(.team) .int{display:none!important}
 :root.team:not(.pres) .tabs .nt{display:none}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+:root.team .tlink,:root.pres .tlink{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
@@ -502,6 +504,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   </div>
   <div class="sidefoot">
     <button class="btn ghost" data-pres type="button"></button>
+    <a class="tlink" href="#taches" data-team><span lang="fr">Accès équipe</span><span lang="de">Team-Zugang</span></a>
     <p class="int"><span lang="fr">Le mode présentation masque la partie interne. Flèches ← → pour avancer.</span><span lang="de">Der Präsentationsmodus blendet den internen Teil aus. Pfeiltasten ← → zum Blättern.</span></p>
   </div>
 </aside>
@@ -654,7 +657,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     <div class="vhead"><div><h2><span lang="fr">Pour joueurs confirmés, pas pour débutants</span><span lang="de">Für erfahrene Spielende, nicht für Anfängerinnen und Anfänger</span></h2><p class="lede"><span lang="fr">Un petit groupe de même niveau, qui veut progresser et jouer longtemps sans douleur.</span><span lang="de">Eine kleine Gruppe auf ähnlichem Niveau, die Fortschritte machen und lange schmerzfrei spielen will.</span></p></div></div>
     <div class="figs">
       <div class="fg hi"><b>12</b><span lang="fr">places par édition, 4 joueurs par terrain</span><span lang="de">Plätze pro Ausgabe, 4 pro Court</span></div>
-      <div class="fg"><b>30–55</b><span lang="fr">ans, jouent 1 à 3 fois par semaine</span><span lang="de">Jahre, spielen 1- bis 3-mal pro Woche</span></div>
+      <div class="fg"><b>1–3×</b><span lang="fr">par semaine sur le terrain, sans limite d’âge</span><span lang="de">pro Woche auf dem Court, ohne Altersgrenze</span></div>
       <div class="fg"><b><span lang="fr">dès CHF 790</span><span lang="de">ab CHF 790</span></b><span lang="fr">prix indicatif par personne pour l’édition fondateurs, ensuite env. CHF 890, hébergement en plus</span><span lang="de">Richtpreis pro Person für die Gründungsedition, danach ca. CHF 890, Unterkunft separat</span></div>
     </div>
     <div class="who2" style="margin-top:16px">
@@ -864,6 +867,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     <p><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></p>
     <div class="seg" data-pseg></div>
     <button class="btn ghost" data-pres type="button" style="margin-top:8px"></button>
+    <a class="tlink" href="#taches" data-team><span lang="fr">Accès équipe</span><span lang="de">Team-Zugang</span></a>
   </div>
 </div>
 
@@ -918,6 +922,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...st,...s}}c
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const names=VIEWS.map(x=>x.v);
 function intOff(){return st.pres||!st.team}
+/* mode équipe : lien « Accès équipe », lien direct vers #taches/#marque ou session connectée */
+function teamOn(){if(st.team)return;st.team=true;document.documentElement.classList.add('team');save()}
+addEventListener('retreat-session',()=>{if(!st.team){teamOn();show(true)}});
 function visible(){return VIEWS.filter(x=>!(intOff()&&x.g===2))}
 
 function buildNav(){
@@ -961,6 +968,7 @@ function buildPn(){
 }
 function show(keep){
  let v=location.hash.slice(1);
+ if(names.includes(v)&&!st.pres&&!st.team&&VIEWS.find(y=>y.v===v).g===2)teamOn();
  if(!names.includes(v)||(intOff()&&VIEWS.find(y=>y.v===v).g===2))v='accueil';
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  $$('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

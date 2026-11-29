@@ -70,6 +70,7 @@
 
   async function onSession(session) {
     if (!session) { me = null; stopLive(); view("auth"); return; }
+    window.dispatchEvent(new Event("retreat-session"));
     if (needPw) { view("pw"); return; }
     if (booted && me && me.id === session.user.id) return;
     const { data, error } = await client.from("retreat_members").select("user_id, display_name");
