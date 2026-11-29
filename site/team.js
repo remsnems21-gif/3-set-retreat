@@ -15,7 +15,7 @@
       badLogin: "E-mail ou mot de passe incorrect.", needBoth: "Indique ton e-mail et ton mot de passe.", needEmail: "Indique d'abord ton e-mail.",
       resetSent: "Si ce compte existe, un e-mail de réinitialisation est parti.", pwShort: "Au moins 10 caractères.", pwDiff: "Les deux mots de passe ne correspondent pas.",
       pwOk: "Mot de passe enregistré.", needTitle: "Indique la tâche.", fail: "Échec, réessaie. ", offline: "Connexion à la base impossible.",
-      leads: "Demandes de partenaires", handled: "Traitée", noLeads: "Aucune demande pour l'instant.", roles: { padel: "Centre de padel", hotel: "Hôtel", sponsor: "Sponsor", autre: "Autre" },
+      leads: "Demandes", handled: "Traitée", noLeads: "Aucune demande pour l'instant.", interestLbl: "Participerait\u202f: ", interest: { oui: "oui, sûrement", "peut-etre": "peut-être", non: "plutôt pas" }, roles: { joueur: "Joueuse / joueur", padel: "Centre de padel", hotel: "Hôtel", sponsor: "Sponsor", autre: "Autre" },
       foot: (n, m) => n + " tâches au total · " + m + " affichées · mise à jour en direct", updated: "modifié", grpLate: "En retard", grpWeek: "Cette semaine et la suivante", grpLater: "Plus tard", grpNone: "Sans date", grpDone: "Faites"
     },
     de: {
@@ -27,7 +27,7 @@
       badLogin: "E-Mail oder Passwort falsch.", needBoth: "Bitte E-Mail und Passwort eingeben.", needEmail: "Bitte zuerst die E-Mail eingeben.",
       resetSent: "Falls das Konto existiert, ist eine E-Mail zum Zurücksetzen unterwegs.", pwShort: "Mindestens 10 Zeichen.", pwDiff: "Die beiden Passwörter stimmen nicht überein.",
       pwOk: "Passwort gespeichert.", needTitle: "Bitte die Aufgabe eingeben.", fail: "Fehlgeschlagen, bitte nochmals. ", offline: "Keine Verbindung zur Datenbank.",
-      leads: "Partneranfragen", handled: "Erledigt", noLeads: "Noch keine Anfragen.", roles: { padel: "Padelhalle", hotel: "Hotel", sponsor: "Sponsor", autre: "Andere" },
+      leads: "Anfragen", handled: "Erledigt", noLeads: "Noch keine Anfragen.", interestLbl: "Würde mitmachen: ", interest: { oui: "ja, sicher", "peut-etre": "vielleicht", non: "eher nicht" }, roles: { joueur: "Spielerin / Spieler", padel: "Padelhalle", hotel: "Hotel", sponsor: "Sponsor", autre: "Andere" },
       foot: (n, m) => n + " Pendenzen total · " + m + " angezeigt · live aktualisiert", updated: "geändert", grpLate: "Überfällig", grpWeek: "Diese und nächste Woche", grpLater: "Später", grpNone: "Ohne Datum", grpDone: "Erledigt"
     }
   };
@@ -109,7 +109,7 @@
   }
   function renderLeads() {
     const box = $("#tLeads"); if (!box) return;
-    const items = leads.map((x) => '<article class="lead-i' + (x.handled ? " done" : "") + '"><div><b>' + esc(x.name) + "</b>" + (x.organisation ? " · " + esc(x.organisation) : "") + (x.role ? " · " + esc(T[lang()].roles[x.role] || x.role) : "") +
+    const items = leads.map((x) => '<article class="lead-i' + (x.handled ? " done" : "") + '"><div><b>' + esc(x.name) + "</b>" + (x.organisation ? " · " + esc(x.organisation) : "") + (x.role ? " · " + esc(T[lang()].roles[x.role] || x.role) : "") + (x.interest ? "<br><small>" + esc(t("interestLbl") + (T[lang()].interest[x.interest] || x.interest)) + "</small>" : "") +
       "<br><small>" + esc(fmtWhen(x.created_at)) + ' · <a href="mailto:' + esc(x.email) + '">' + esc(x.email) + "</a></small><p>" + esc(x.message) + "</p></div>" +
       '<label><input type="checkbox" data-lead="' + x.id + '"' + (x.handled ? " checked" : "") + "> " + esc(t("handled")) + "</label></article>").join("");
     box.innerHTML = "<h3>" + esc(t("leads")) + " · " + leadOpen + "</h3>" + (items || '<p class="empty">' + esc(t("noLeads")) + "</p>");
