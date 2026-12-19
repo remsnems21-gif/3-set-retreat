@@ -1,5 +1,6 @@
 /* Scène 3D de l'accueil : le « 3 vivant » en volume.
-   Le 3 se transforme en joueur, le joueur frappe une balle qui part vers l'écran, puis redevient le 3.
+   Le 3 se transforme en joueur, le joueur fait un geste de frappe, puis redevient le 3. Fond transparent :
+   la scène se pose sur le fond de l'accueil, seule une ombre douce reste au sol.
    Chargé seulement si WebGL marche ; sinon l'image SVG reste. Calme si l'animation est coupée
    ou si l'appareil demande moins de mouvement. */
 import * as THREE from './vendor/three.module.min.js';
@@ -18,7 +19,7 @@ function start(){
  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||null;
 
  /* ---------- rendu ---------- */
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.NeutralToneMapping;
@@ -47,12 +48,9 @@ function start(){
  const mBody=new THREE.MeshPhysicalMaterial({roughness:0.45,clearcoat:0.35,clearcoatRoughness:0.3});
  const mAcc=new THREE.MeshPhysicalMaterial({roughness:0.26,clearcoat:1,clearcoatRoughness:0.12});
  const mSup=new THREE.MeshPhysicalMaterial({roughness:0.18,clearcoat:1,clearcoatRoughness:0.08});
- const mBall=new THREE.MeshPhysicalMaterial({roughness:0.5,emissiveIntensity:0.6});
- const mFloor=new THREE.MeshStandardMaterial({roughness:0.82,metalness:0});
 
- /* sol : un terrain de padel en perspective, qui se fond dans le fond */
- let floorTex=null;
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(64,64),mFloor);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+ /* sol invisible : seule l'ombre douce du personnage reste, posée sur le fond de la page */
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(64,64),new THREE.ShadowMaterial({opacity:0.32}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 
  /* ---------- le 3 vivant en volume ---------- */
  const U=100,X0=200,Y0=871;          // 1 unité = 100 px du dessin ; le pied touche le sol
@@ -68,12 +66,6 @@ function start(){
  const bA=cap(mBody,R),bB=cap(mBody,R),lA=cap(mBody,R),lB=cap(mBody,R),tA=cap(mAcc,R0),tE=cap(mAcc,R);
  fig.add(bA,bB,lA,lB);swing.add(tA,tE);
  const head=cap(mSup,0.82);head.position.copy(P([250,-136],0.05));fig.add(head);
-
- /* balle et sa traînée */
- const ball=cap(mBall,0.4);scene.add(ball);
- const trail=[];for(let i=0;i<26;i++){const g=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));g.visible=false;scene.add(g);trail.push(g)}
- /* halo turquoise au fond, pour la profondeur */
- const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),transparent:true,depthWrite:false,opacity:0.32}));glow.position.set(9,13,-26);glow.scale.setScalar(26);scene.add(glow);
 
  /* tube à rayon variable, recalculé à chaque image (même logique que le dessin 2D) */
  function tube(mat,taper){
@@ -116,16 +108,14 @@ function start(){
  /* ---------- couleurs depuis la palette du site ---------- */
  function colors(){
   const ink=css('--ink')||'#10262E',acc=css('--acc')||'#E8793F',sup=css('--sup')||'#5FB3B0',paper=css('--paper')||'#F5F0E6';
-  scene.background=new THREE.Color(ink);scene.fog=new THREE.Fog(new THREE.Color(ink),26,58);
+  scene.background=null;
   mBody.color.set(paper);mAcc.color.set(acc);mSup.color.set(sup);
-  mBall.color.set(paper);mBall.emissive.set(paper);
-  floorTex?.dispose();floorTex=courtTexture('#'+new THREE.Color(ink).lerp(new THREE.Color(sup),0.1).getHexString(),paper);
-  floorTex.anisotropy=renderer.capabilities.getMaxAnisotropy();mFloor.map=floorTex;mFloor.color.set('#ffffff');mFloor.needsUpdate=true;
-  trail.forEach(g=>g.material.color.set(acc));glow.material.color.set(sup);rim.color.set(sup);fill.color.set(acc);
+  rim.color.set(sup);fill.color.set(acc);
  }
 
  /* ---------- temps : intro, puis cycle de 6,4 s ---------- */
  const CY=6400;
+ let baseDist=29;
  let t0=performance.now(),last=t0,run=false,visible=true,mounted=false,first=true;
  const ptr={x:0,y:0,tx:0,ty:0};
  addEventListener('pointermove',ev=>{const r=host.getBoundingClientRect();ptr.tx=clamp(((ev.clientX-r.left)/r.width)*2-1,-1.4,1.4);ptr.ty=clamp(((ev.clientY-r.top)/r.height)*2-1,-1.4,1.4)},{passive:true});
@@ -138,14 +128,12 @@ function start(){
   const anim=moving(),T=now-t0;
   const intro=anim?eo(T/1800):1;
   /* cycle */
-  let m=1,sw=0,bp=null,cNow=0;
+  let m=1,sw=0;
   if(anim&&T>1400){const c=(T-1400)%CY;
    if(c<2200)m=1;else if(c<3100)m=1-(c-2200)/900;else if(c<4700)m=0;else if(c<5600)m=(c-4700)/900;else m=1;
    /* frappe pendant la pose du joueur */
    if(c>=3100&&c<4700){const k=c-3100;
     if(k<650)sw=-0.5*ss(k/650);else if(k<820)sw=-0.5+0.85*eo((k-650)/170);else sw=0.35*(1-ss((k-820)/780));}
-   /* balle : arrive du fond, rebondit, frappée vers la caméra */
-   bp=ballAt(c);cNow=c;
   }
   pose(m,sw);
   /* le corps accompagne la frappe */
@@ -160,35 +148,19 @@ function start(){
   if(anim)fig.position.y+=Math.sin(T*0.0016)*0.05;
   /* caméra : flotte lentement et suit la souris */
   ptr.x+=(ptr.tx-ptr.x)*Math.min(dt*0.004,1);ptr.y+=(ptr.ty-ptr.y)*Math.min(dt*0.004,1);
-  const yaw=(anim?Math.sin(T*0.00022)*0.32:0.18)+ptr.x*0.22,pitch=0.16+ptr.y*0.06,dist=29+k*16;
+  const yaw=(anim?Math.sin(T*0.00022)*0.26:0.18)+ptr.x*0.2,pitch=0.12+ptr.y*0.05,dist=baseDist+k*14;
   camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist+k*6,Math.cos(yaw)*Math.cos(pitch)*dist);
   camera.lookAt(target);
-  /* balle et traînée */
-  if(bp){ball.visible=true;ball.position.copy(bp.p);ball.scale.setScalar(0.4)}else ball.visible=false;
-  /* traînée calculée sur la trajectoire elle-même : lisse quelle que soit la cadence */
-  trail.forEach((g,i)=>{const h=bp&&bp.fast?ballAt(cNow-(i+1)*9):null;g.visible=!!(h&&h.fast);if(g.visible){g.position.copy(h.p);const f=1-i/trail.length;g.scale.setScalar(0.36*f);g.material.opacity=0.4*f}});
   renderer.render(scene,camera);
   if(first){first=false;host.classList.add('is3d')}
   if(anim||intro<1)requestAnimationFrame(frame);else run=false;
  }
 
- /* trajectoire de la balle sur le cycle (ms) */
- const hitPt=()=>tE.getWorldPosition(new THREE.Vector3());
- function ballAt(c){
-  const tIn=2700,tBounce=3500,tHit=3850,tOut=4700;
-  if(c<tIn||c>tOut)return null;
-  if(c<tBounce){const u=(c-tIn)/(tBounce-tIn);   // arrive du fond, en cloche
-   return {p:new THREE.Vector3(8-3*u,0.3+(1-u)*3.5+Math.sin(Math.PI*u)*3,-34+30*u),fast:false}}
-  if(c<tHit){const u=(c-tBounce)/(tHit-tBounce),h=hitPt();   // rebond, monte vers la raquette
-   const a=new THREE.Vector3(5,0.3,-4);return {p:a.lerp(h,u).add(new THREE.Vector3(0,Math.sin(Math.PI*u)*1.2,0)),fast:false}}
-  const u=(c-tHit)/(tOut-tHit),h=hitPt(),e=eo(u);              // frappée : file vers la caméra
-  const p=new THREE.Vector3(h.x+e*9,h.y+e*3.5+Math.sin(Math.PI*e)*1.5,h.z+e*24);return {p,fast:true};
- }
-
  function kick(){if(!run&&mounted){run=true;last=performance.now();requestAnimationFrame(frame)}}
  function size(){const r=host.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;
   /* sur un cadre étroit, on recule pour garder tout le 3 */
-  camera.fov=camera.aspect<1?36:28;camera.updateProjectionMatrix();kick();if(!run)requestAnimationFrame(frame)}
+  /* recule juste assez pour que tout le personnage tienne dans le cadre, avec une marge */
+  const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));baseDist=Math.max(6.9/tf,4.6/(tf*camera.aspect));camera.updateProjectionMatrix();kick();if(!run)requestAnimationFrame(frame)}
  function mount(){
   const want=verOk();
   if(!want){cv.remove();host.classList.remove('is3d');mounted=false;return}
@@ -202,27 +174,4 @@ function start(){
  addEventListener('scenechange',mount);
  addEventListener('animchange',()=>{if(window.vvOn)t0=performance.now()-1800;kick()});
  mount();
-}
-
-/* halo doux */
-function glowTexture(){const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),g=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
- g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,S,S);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-
-/* texture du sol : lignes d'un terrain de padel (10 × 20 m) */
-function courtTexture(base,line){
- const S=2048,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
- x.fillStyle=base;x.fillRect(0,0,S,S);
- const u=S/64,cx=S/2,cy=S/2;          // 1 unité = 1 case ; terrain 20 × 40 unités
- x.strokeStyle='rgba(16,38,46,.0)';
- x.save();x.translate(cx,cy+4*u);
- x.strokeStyle='rgba(255,255,255,1)';x.globalAlpha=1;
- x.fillStyle='rgba(0,0,0,.10)';x.fillRect(-10*u,-30*u,20*u,40*u);
- x.lineWidth=u*0.14;x.strokeStyle=line;x.globalAlpha=.55;
- x.strokeRect(-10*u,-30*u,20*u,40*u);
- x.beginPath();x.moveTo(-10*u,-10*u);x.lineTo(10*u,-10*u);x.moveTo(-10*u,-23*u);x.lineTo(10*u,-23*u);x.moveTo(-10*u,3*u);x.lineTo(10*u,3*u);
- x.moveTo(0,-23*u);x.lineTo(0,3*u);x.stroke();
- x.lineWidth=u*0.22;x.globalAlpha=.35;x.beginPath();x.moveTo(-10*u,-10*u);x.lineTo(10*u,-10*u);x.stroke();
- x.restore();
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
