@@ -115,6 +115,7 @@ button{font:inherit;color:inherit}
 .btn:active,.chip:active,.iconbtn:active,.seg button:active,.tsum button:active,.tabs a:active,.tabs button:active{transform:scale(.97)}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1180px;margin:8px auto 0;padding:0 max(4vw,16px) 40px}
 .pn a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:500}
+.pn a.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700;padding:8px 18px}
 .pn a.nx{margin-left:auto;padding:8px 10px 8px 16px;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
@@ -129,6 +130,8 @@ button{font:inherit;color:inherit}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-bottom:6px}
 .facts dt{font-size:14px;color:var(--pmut)}
 .facts dd{font-size:18px;font-weight:700;line-height:1.3}
+.facts .fprice{grid-column:1/-1}
+.facts .fprice dd{color:var(--acc)}
 .scene{position:relative;width:100%;aspect-ratio:1200/430}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:899px){.scene{aspect-ratio:2/1}}
@@ -291,6 +294,17 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 /* équipe : connexion et tâches */
 [hidden]{display:none!important}
 .taskcard.cdw{display:block}
+.taskcard.lead{align-items:start;padding:clamp(22px,3vw,40px)}
+.lside{display:grid;gap:16px;align-content:start}
+.lside p{margin-top:0}
+.lsteps{display:grid;gap:14px;margin-top:6px}
+.lsteps li{display:flex;gap:14px;align-items:flex-start}
+.lsteps .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 var(--fd);background:var(--paper);color:var(--ink)}
+.lsteps li:first-child .n{background:var(--acc);color:var(--onacc)}
+.lsteps li:nth-child(2) .n{background:var(--sup);color:var(--ink)}
+.lsteps b{display:block}
+.lsteps small{display:block;font-size:15px;color:var(--pmut)}
+.lform .lopt{font-weight:500;color:var(--pmut)}
 .lform{display:grid;gap:8px;align-content:start}
 .lform label,.mbox label{font-size:14px;font-weight:700}
 .lform input,.lform select,.lform textarea,.mbox input,.mbox select,.mbox textarea,.tbar input,.tbar select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
@@ -537,6 +551,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
         <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 places</span><span lang="de">12 Plätze</span></dd></div>
         <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
+        <div class="fprice"><dt><span lang="fr">Prix</span><span lang="de">Preis</span></dt><dd><span lang="fr">dès CHF 790, hébergement en plus</span><span lang="de">ab CHF 790, Unterkunft separat</span></dd></div>
       </dl>
     </div>
     <div class="scene" id="scene"></div>
@@ -644,7 +659,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     </div>
     <p class="hint"><span lang="fr">Heures du dimanche indicatives.</span><span lang="de">Zeiten am Sonntag ungefähr.</span></p>
     <div class="incl">
-      <div class="panel"><p class="lab"><span lang="fr">Compris dans le prix</span><span lang="de">Im Preis inbegriffen</span></p>
+      <div class="panel"><p class="lab"><span lang="fr">Compris dans le prix, dès CHF 790</span><span lang="de">Im Preis inbegriffen, ab CHF 790</span></p>
         <ul class="ticks"><li><span lang="fr">7h30 de padel, dont 3 h de coaching avec 3 coachs</span><span lang="de">7,5 Std. Padel, davon 3 Std. Coaching mit 3 Coaches</span></li><li><span lang="fr">Deux sessions au studio&nbsp;: entraînement physique et nutrition</span><span lang="de">Zwei Studio-Blöcke: Athletiktraining und Ernährung</span></li><li><span lang="fr">Atelier mental avec exercices à emporter</span><span lang="de">Mental-Workshop mit Übungen für zu Hause</span></li><li><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></li><li><span lang="fr">Massages express et taping au bord du terrain</span><span lang="de">Express-Massagen und Taping am Spielfeldrand</span></li><li><span lang="fr">Déjeuner sain le samedi, brunch de clôture le dimanche</span><span lang="de">Gesundes Mittagessen am Samstag, Abschluss-Brunch am Sonntag</span></li><li><span lang="fr">Goodiebag et conseils des coachs</span><span lang="de">Goodiebag und Tipps der Coaches</span></li></ul></div>
       <div class="panel"><p class="lab"><span lang="fr">Non compris</span><span lang="de">Nicht inbegriffen</span></p>
         <ul class="ticks no"><li><span lang="fr">Hébergement et petit-déjeuner, réservés par chacun chez notre partenaire, tous au même endroit</span><span lang="de">Unterkunft mit Frühstück, von allen selbst beim Partner gebucht, alle am selben Ort</span></li><li><span lang="fr">Repas du vendredi et du samedi soir</span><span lang="de">Abendessen am Freitag und Samstag</span></li><li><span lang="fr">Voyage aller et retour</span><span lang="de">An- und Rückreise</span></li></ul></div>
@@ -754,9 +769,18 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       <div class="mem panel"><div class="av" style="background:var(--paper);border:2px solid var(--line)">M</div><h3>Mathieu</h3><p class="role"><span lang="fr">Assistant coach sportif, Sion</span><span lang="de">Assistenz-Sportcoach, Sion</span></p>
         <ul><li><span lang="fr">Marketing, vente et communication</span><span lang="de">Marketing, Verkauf und Kommunikation</span></li><li><span lang="fr">Réseaux sociaux</span><span lang="de">Social Media</span></li></ul></div>
     </div>
-    <p class="hint"><span lang="fr">Avec 3 coachs de padel de notre halle partenaire le samedi.</span><span lang="de">Am Samstag mit 3 Padel-Coaches unserer Partnerhalle.</span></p>
-    <div class="taskcard" id="leadBox">
-      <div><h3><span lang="fr">Parlons-en</span><span lang="de">Sprechen wir darüber</span></h3></div>
+    <p class="hint" style="margin-bottom:20px"><span lang="fr">Avec 3 coachs de padel de notre halle partenaire le samedi.</span><span lang="de">Am Samstag mit 3 Padel-Coaches unserer Partnerhalle.</span></p>
+    <div class="taskcard lead" id="leadBox">
+      <div class="lside">
+        <h3><span lang="fr">Parlons-en</span><span lang="de">Sprechen wir darüber</span></h3>
+        <p><span lang="fr">Pilote · 19–21 mars 2027 · Valais central · dès CHF 790</span><span lang="de">Pilot · 19.–21. März 2027 · Mittelwallis · ab CHF 790</span></p>
+        <ol class="lsteps lplay">
+          <li><span class="n">1</span><div><b><span lang="fr">Vous envoyez votre demande</span><span lang="de">Sie senden Ihre Anfrage</span></b><small><span lang="fr">Sans engagement, en deux minutes.</span><span lang="de">Unverbindlich, in zwei Minuten.</span></small></div></li>
+          <li><span class="n">2</span><div><b><span lang="fr">Nous vérifions votre niveau</span><span lang="de">Wir prüfen Ihr Niveau</span></b><small><span lang="fr">Niveau Playtomic ou quelques questions.</span><span lang="de">Playtomic-Niveau oder ein paar Fragen.</span></small></div></li>
+          <li><span class="n">3</span><div><b><span lang="fr">Votre place est confirmée</span><span lang="de">Ihr Platz ist bestätigt</span></b><small><span lang="fr">Décision définitive le 31 janvier, dès 10 inscriptions.</span><span lang="de">Definitiver Entscheid am 31. Januar, ab 10 Anmeldungen.</span></small></div></li>
+        </ol>
+        <p class="lpart" hidden><span lang="fr">Halle, hôtel ou sponsor&#8239;: dites-nous en quelques mots ce qui vous intéresse, nous vous recontactons pour en parler.</span><span lang="de">Halle, Hotel oder Sponsor: Schreiben Sie uns in ein paar Worten, was Sie interessiert. Wir melden uns für ein Gespräch.</span></p>
+      </div>
       <form id="leadForm" class="lform">
         <label for="ldName"><span lang="fr">Nom</span><span lang="de">Name</span></label>
         <input id="ldName" name="name" type="text" required maxlength="120" autocomplete="name">
@@ -771,10 +795,10 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         </fieldset>
         <label for="ldOrg" class="lorg" hidden><span lang="fr">Organisation</span><span lang="de">Organisation</span></label>
         <input id="ldOrg" class="lorg" hidden name="organisation" type="text" maxlength="160" autocomplete="organization">
-        <label for="ldMsg"><span lang="fr">Message</span><span lang="de">Nachricht</span></label>
+        <label for="ldMsg"><span lang="fr">Message</span><span lang="de">Nachricht</span> <span class="lopt lplay"><span lang="fr">(facultatif)</span><span lang="de">(freiwillig)</span></span></label>
         <textarea id="ldMsg" name="message" required maxlength="2000"></textarea>
         <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit" id="leadBtn"><span lang="fr">Envoyer la demande</span><span lang="de">Anfrage senden</span></button>
+        <button class="btn" type="submit" id="leadBtn"><span lang="fr">Envoyer ma demande</span><span lang="de">Anfrage senden</span></button>
         <p class="fine"><span lang="fr">Nous utilisons vos données uniquement pour vous répondre.</span><span lang="de">Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.</span></p>
         <p class="msg err" id="leadErr" role="alert" hidden><span lang="fr">Envoi impossible. Réessayez dans un instant.</span><span lang="de">Senden nicht möglich. Bitte versuchen Sie es gleich nochmals.</span></p>
       </form>
@@ -957,7 +981,7 @@ function buildPn(){
  const vis=visible();
  $$('.view').forEach(s=>{const i=vis.findIndex(x=>x.v===s.dataset.v);if(i<0)return;const p=vis[i-1],n=vis[i+1];
   const nav=document.createElement('nav');nav.className='pn';
-  nav.innerHTML=(p?'<a href="#'+p.v+'"><svg class="ic"><use href="#i-l"/></svg><span lang="fr">'+p.fr+'</span><span lang="de">'+p.de+'</span></a>':'')+(n?'<a class="nx" href="#'+n.v+'"><span lang="fr">'+n.fr+'</span><span lang="de">'+n.de+'</span><svg class="ic"><use href="#i-r"/></svg></a>':'');
+  nav.innerHTML=(s.dataset.v==='accueil'?'<a class="go" href="#equipe"><span lang="fr">Je veux participer</span><span lang="de">Ich will dabei sein</span></a>':'')+(p?'<a href="#'+p.v+'"><svg class="ic"><use href="#i-l"/></svg><span lang="fr">'+p.fr+'</span><span lang="de">'+p.de+'</span></a>':'')+(n?'<a class="nx" href="#'+n.v+'"><span lang="fr">'+n.fr+'</span><span lang="de">'+n.de+'</span><svg class="ic"><use href="#i-r"/></svg></a>':'');
   s.appendChild(nav)});
 }
 function show(keep){
@@ -1008,7 +1032,7 @@ function biB(a){return '<span lang="fr">'+a[0]+'</span><span lang="de">'+a[1]+'<
 
 /* Formulaire de demande */
 let leadFromPartner=false;
-function roleSync(){const r=$('#ldRole'),g=$('#ldInt');if(!r||!g)return;const j=r.value==='joueur';g.hidden=!j;document.querySelectorAll('.lorg').forEach(e=>e.hidden=j);if(!j)g.querySelectorAll('input').forEach(i=>i.checked=false)}
+function roleSync(){const r=$('#ldRole'),g=$('#ldInt');if(!r||!g)return;const j=r.value==='joueur';g.hidden=!j;document.querySelectorAll('.lorg,.lpart').forEach(e=>e.hidden=j);document.querySelectorAll('.lplay').forEach(e=>e.hidden=!j);const m=$('#ldMsg');if(m)m.required=!j;if(!j)g.querySelectorAll('input').forEach(i=>i.checked=false)}
 function leadSync(){
  const r=$('#ldRole');if(!r)return;
  const L={joueur:['Joueuse / joueur','Spielerin / Spieler'],padel:['Centre de padel','Padelhalle'],hotel:['Hôtel','Hotel'],sponsor:['Sponsor','Sponsor'],autre:['Autre','Andere']};
@@ -1037,7 +1061,7 @@ function leadClient(){
   try{
    const c=await leadClient();if(!c)throw 0;
    const v=k=>f.elements[k].value.trim();
-   const {error}=await c.from('retreat_leads').insert({name:v('name'),organisation:v('organisation')||null,role:f.elements.role.value,interest:(f.elements.role.value==='joueur'&&f.querySelector('input[name=interest]:checked'))?f.querySelector('input[name=interest]:checked').value:null,email:v('email'),message:v('message'),lang:st.l});
+   const {error}=await c.from('retreat_leads').insert({name:v('name'),organisation:v('organisation')||null,role:f.elements.role.value,interest:(f.elements.role.value==='joueur'&&f.querySelector('input[name=interest]:checked'))?f.querySelector('input[name=interest]:checked').value:null,email:v('email'),message:v('message')||'—',lang:st.l});
    if(error)throw error;
   }catch(x){fail=true}
   btn.disabled=false;btn.innerHTML=fr;
