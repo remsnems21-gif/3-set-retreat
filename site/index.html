@@ -120,6 +120,7 @@ button{font:inherit;color:inherit}
 .pn a.nx{margin-left:auto;padding:8px 10px 8px 16px;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero .hero-top{grid-template-columns:minmax(0,1fr);max-width:none;margin:0;padding-bottom:clamp(28px,4vw,48px)}.hero .scene{aspect-ratio:auto;align-self:end;height:clamp(380px,36vw,520px)}}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:clamp(28px,4vw,56px) max(4vw,16px) 12px;max-width:1260px;margin:0 auto}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sup);margin-bottom:12px}
 .wm{font-size:clamp(34px,4.6vw,62px);line-height:1.04;text-wrap:balance}
@@ -128,10 +129,11 @@ button{font:inherit;color:inherit}
 .hcta .btn.ghost{color:var(--paper);border-color:var(--pline)}
 .forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
 .forp b{color:var(--acc)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:28px;padding-top:22px;border-top:1px solid var(--pline)}
+@media(min-width:900px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts .fprice{grid-column:span 2}}
 .facts dt{font-size:14px;color:var(--pmut)}
 .facts dd{font-size:18px;font-weight:700;line-height:1.3}
-.facts .fprice{grid-column:1/-1}
+@media(max-width:899px){.facts .fprice{grid-column:1/-1}}
 .facts .fprice dd{color:var(--acc)}
 .scene{position:relative;width:100%;aspect-ratio:1200/430}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -207,10 +209,11 @@ button{font:inherit;color:inherit}
 .pillar.esprit li::before{color:color-mix(in srgb,var(--sup) 65%,var(--fg))}
 .pillar li{color:var(--fg)}
 @media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
-.gap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:center;margin-top:28px;padding:26px;border-radius:18px;background:var(--ink);color:var(--paper)}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-top:28px;padding:26px;border-radius:18px;background:var(--ink);color:var(--paper)}
 .gap p.g{font:600 clamp(24px,2.8vw,34px)/1.1 var(--fd)}
-.gap .gs{color:var(--pmut)}
-.gap .btn{justify-self:start}
+.gap .gs{color:var(--pmut);margin-top:12px}
+.gap .btn{justify-self:end}
+@media(max-width:760px){.gap .btn{justify-self:start}}
 @media(max-width:760px){.gap{grid-template-columns:minmax(0,1fr)}}
 /* programme */
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -220,6 +223,10 @@ button{font:inherit;color:inherit}
 .dh>span{font:600 15px var(--fd);color:var(--acc);white-space:nowrap}
 .sch li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line)}
 .sch li:first-child{border-top:0}
+.day{display:flex;flex-direction:column}
+.bring{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:6px}
+.bring .lab{margin:0}
+.bring .hint{margin:4px 0 0}
 .sch time{font:600 17px/1.3 var(--fd);white-space:nowrap}
 .sch b{display:block;font-weight:700}
 .sch small{display:block;color:var(--mut);font-size:14px}
@@ -396,7 +403,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(prefers-reduced-motion:reduce){.toast,.toast.on{translate:none;transition:opacity 200ms ease}}
 @media(min-width:900px){.toast{bottom:24px}}
 /* marque : palettes et logos en direct (vue interne « Couleurs et logo ») */
-:root{--acc-t:#B54D16;--acct:var(--acc-t)}
+:root{--acc-t:#A9470F;--acct:var(--acc-t)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acct:var(--acc)}}
 :root[data-theme=dark]{--acct:var(--acc)}
 .bnow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-radius:16px;background:var(--ink);color:var(--paper)}
@@ -546,14 +553,14 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         <h1 class="wm"><span lang="fr">Progresser au padel. Réduire le risque de blessure. Mieux récupérer.</span><span lang="de">Dein Padel verbessern. Verletzungsrisiko senken. Besser erholen.</span></h1>
         <p class="hlead"><span lang="fr">Un retreat de padel de trois jours pour joueuses et joueurs confirmés, en Valais central.</span><span lang="de">Ein dreitägiges Padel-Retreat für erfahrene Spielende im Mittelwallis.</span></p>
         <div class="hcta"><a class="btn" href="#equipe"><span lang="fr">Je veux participer</span><span lang="de">Ich will dabei sein</span></a><a class="btn ghost" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Programm ansehen</span></a></div>
+        <dl class="facts">
+          <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></dd></div>
+          <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
+          <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 places</span><span lang="de">12 Plätze</span></dd></div>
+          <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
+          <div class="fprice"><dt><span lang="fr">Prix</span><span lang="de">Preis</span></dt><dd><span lang="fr">dès CHF 790, hébergement en plus</span><span lang="de">ab CHF 790, Unterkunft separat</span></dd></div>
+        </dl>
       </div>
-      <dl class="facts">
-        <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></dd></div>
-        <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
-        <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 places</span><span lang="de">12 Plätze</span></dd></div>
-        <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
-        <div class="fprice"><dt><span lang="fr">Prix</span><span lang="de">Preis</span></dt><dd><span lang="fr">dès CHF 790, hébergement en plus</span><span lang="de">ab CHF 790, Unterkunft separat</span></dd></div>
-      </dl>
     </div>
     <div class="scene" id="scene"></div>
   </div>
@@ -656,9 +663,13 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
           <li><time><span lang="fr">Matin</span><span lang="de">Morgen</span></time><div><b><span lang="fr">Petit-déjeuner</span><span lang="de">Frühstück</span></b><small><span lang="fr">À l'hébergement partenaire</span><span lang="de">In der Partnerunterkunft</span></small></div></li>
           <li><time>09:00</time><div><b><span lang="fr">Tournoi de clôture</span><span lang="de">Abschlussturnier</span></b><small><span lang="fr">Env. 3 h, massages express et taping</span><span lang="de">Ca. 3 Std., Express-Massagen und Taping</span></small></div><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></li>
           <li><time>12:00</time><div><b><span lang="fr">Brunch sain de clôture</span><span lang="de">Gesunder Abschluss-Brunch</span></b><small><span lang="fr">Bilan et suite à la maison</span><span lang="de">Bilanz und wie es zu Hause weitergeht</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
-        </ol></div>
+        </ol>
+        <div class="bring">
+          <p class="lab"><span lang="fr">À apporter pour le week-end</span><span lang="de">Fürs Wochenende mitbringen</span></p>
+          <p><span lang="fr">Raquette, chaussures de padel, tenue de sport, maillot de bain pour la soirée spa.</span><span lang="de">Schläger, Padelschuhe, Sportkleidung, Badekleidung für den Spa-Abend.</span></p>
+          <p class="hint"><span lang="fr">Heures du dimanche indicatives.</span><span lang="de">Zeiten am Sonntag ungefähr.</span></p>
+        </div></div>
     </div>
-    <p class="hint"><span lang="fr">Heures du dimanche indicatives.</span><span lang="de">Zeiten am Sonntag ungefähr.</span></p>
     <div class="incl">
       <div class="panel"><p class="lab"><span lang="fr">Compris dans le prix, dès CHF 790</span><span lang="de">Im Preis inbegriffen, ab CHF 790</span></p>
         <ul class="ticks"><li><span lang="fr">7h30 de padel, dont 3 h de coaching avec 3 coachs</span><span lang="de">7,5 Std. Padel, davon 3 Std. Coaching mit 3 Coaches</span></li><li><span lang="fr">Deux sessions au studio&nbsp;: entraînement physique et nutrition</span><span lang="de">Zwei Studio-Blöcke: Athletiktraining und Ernährung</span></li><li><span lang="fr">Atelier mental avec exercices à emporter</span><span lang="de">Mental-Workshop mit Übungen für zu Hause</span></li><li><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></li><li><span lang="fr">Massages express et taping au bord du terrain</span><span lang="de">Express-Massagen und Taping am Spielfeldrand</span></li><li><span lang="fr">Déjeuner sain le samedi, brunch de clôture le dimanche</span><span lang="de">Gesundes Mittagessen am Samstag, Abschluss-Brunch am Sonntag</span></li><li><span lang="fr">Goodiebag et conseils des coachs</span><span lang="de">Goodiebag und Tipps der Coaches</span></li></ul></div>
@@ -1003,7 +1014,7 @@ function countdown(){const t=new Date();t.setHours(0,0,0,0);const dd=s=>Math.max
 
 /* marque : versions, palettes, typos et logos en direct */
 const PAL=[
- {id:'thermal',name:'Thermal',cur:1,t:'#B54D16',c:{ink:['#10262E','Bleu nuit','Nachtblau'],acc:['#E8793F','Abricot','Aprikose'],sup:['#5FB3B0','Eau thermale','Thermalwasser'],paper:['#F5F0E6','Sable','Sand']},
+ {id:'thermal',name:'Thermal',cur:1,t:'#A9470F',c:{ink:['#10262E','Bleu nuit','Nachtblau'],acc:['#E8793F','Abricot','Aprikose'],sup:['#5FB3B0','Eau thermale','Thermalwasser'],paper:['#F5F0E6','Sable','Sand']},
   pro:['Calme et haut de gamme, l’abricot apporte l’énergie. Fait le lien avec les bains.','Ruhig und hochwertig, die Aprikose bringt Energie. Passt zu den Thermalbädern.'],con:['Proche de beaucoup de marques wellness.','Ähnlich wie viele Wellness-Marken.']},
  {id:'encre',name:'Encre',t:'#9B5C3D',c:{ink:['#171513','Encre','Tinte'],acc:['#C9774F','Argile','Ton'],sup:['#9AB3B9','Brume','Nebel'],paper:['#F2EDE4','Ivoire','Elfenbein']},
   pro:['Luxe et calme, comme un spa haut de gamme. L’argile garde de la chaleur.','Luxuriös und ruhig wie ein hochwertiges Spa. Der Tonton bringt Wärme.'],con:['Moins sportive au premier regard.','Auf den ersten Blick weniger sportlich.']},
@@ -1192,8 +1203,7 @@ function vvSet(on,init){vvOn=on;if(!init){st.anim=on;save()}vvSync();
 function vvInit(){const r=matchMedia('(prefers-reduced-motion: reduce)').matches;vvSet(st.anim===undefined?!r:!!st.anim,true)}
 function sceneVivant(){
  $('#scene').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="480" style="fill:var(--ink)"/>'
- +'<path d="M-40 500A560 560 0 0 1 470 -30" fill="none" style="stroke:var(--acc)" stroke-width="64" stroke-linecap="round" opacity=".16"/>'
- +'<path d="M880 500A170 170 0 0 1 1220 500" fill="none" style="stroke:var(--paper)" stroke-width="64" opacity=".1"/>'
+  +'<path d="M880 500A170 170 0 0 1 1220 500" fill="none" style="stroke:var(--paper)" stroke-width="64" opacity=".1"/>'
  +'<circle cx="1050" cy="110" r="86" style="fill:var(--sup)" opacity=".2"/>'
  +'<g transform="translate(534,167.6) scale(0.33)"><path d="M209,34 C208,38 205,48 203,55 C201,62 199,69 197,76 C196,83 194,90 192,97 C190,104 188,111 186,118 C184,125 181,132 179,139 C177,146 175,153 173,160 C171,167 169,174 167,181 C165,188 163,195 161,202 C159,209 157,216 154,223 C152,230 150,237 148,244 C146,251 144,258 142,265 C140,272 138,279 136,286 C134,293 131,300 129,307 C127,314 125,321 123,328 C121,335 119,342 117,349 C115,356 111,363 111,370 C112,376 116,382 120,388 C124,394 129,400 133,406 C137,411 142,417 146,423 C150,429 154,435 158,441 C163,447 167,453 171,459 C175,466 178,472 182,478 C186,484 190,490 194,497 C197,503 201,509 205,515 C208,522 212,528 215,534 C219,541 222,547 226,554 C229,560 232,567 236,573 C239,580 242,586 245,593 C248,600 251,606 254,613 C257,619 260,626 263,633 C266,639 269,646 271,653 C274,660 277,667 279,673 C282,680 285,687 287,694 C290,701 292,707 294,714 C297,721 299,728 301,735 C304,742 306,749 308,756 C310,763 312,770 314,777 C316,784 318,791 320,798 C322,805 325,815 326,819" fill="none" style="stroke:var(--paper)" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/><path d="M110,375 C108,378 104,389 101,396 C97,403 94,410 91,416 C88,423 85,430 82,437 C78,444 75,451 72,458 C69,465 65,471 62,478 C59,485 56,492 52,499 C49,506 46,512 42,519 C39,526 36,533 32,540 C29,546 26,553 22,560 C19,567 15,574 12,580 C8,587 5,594 1,600 C-2,607 -6,614 -9,621 C-13,627 -16,634 -20,641 C-24,647 -27,654 -31,661 C-34,667 -38,674 -42,681 C-46,687 -49,694 -53,700 C-57,707 -61,713 -65,720 C-68,727 -72,733 -76,740 C-80,746 -86,756 -88,759" fill="none" style="stroke:var(--paper)" stroke-width="104" stroke-linecap="round"/><path d="M-70,272 L-78,243 L-83,215 L-87,186 L-89,157 L-90,128 L-89,99 L-86,70 L-82,42 L-76,14 L-68,-14 L-59,-41 L-48,-67 L-35,-93 L-21,-117 L-5,-140 L12,-162 L31,-182 L51,-200 L73,-216 L95,-229 L119,-239 L143,-247 L168,-251 L192,-252 L217,-250 L240,-245 L263,-236 L285,-225 L306,-212 L325,-196 L343,-179 L359,-159 L374,-139 L388,-117 L400,-94 L410,-70 L420,-45 L428,-20 L435,7 L536,-20 L527,-50 L517,-81 L504,-111 L490,-140 L473,-169 L454,-196 L433,-222 L409,-246 L383,-268 L355,-287 L324,-303 L292,-316 L258,-324 L224,-328 L189,-327 L155,-322 L123,-312 L92,-299 L64,-282 L37,-262 L14,-240 L-7,-216 L-26,-191 L-43,-165 L-58,-137 L-70,-109 L-81,-80 L-90,-51 L-97,-22 L-103,8 L-107,38 L-109,68 L-110,98 L-110,128 L-108,158 L-105,188 L-100,218 L-94,247 L-86,276 Z" style="fill:var(--acc)"/><circle cx="485" cy="-7" r="52" style="fill:var(--acc)"/><circle cx="-78" cy="274" r="8" style="fill:var(--acc)"/><circle cx="250" cy="-136" r="82" style="fill:var(--sup)"/></g></svg>';
 }
