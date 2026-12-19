@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap">
 <style>
 /* VOICE  pitch aux partenaires (halles, hôtels, sponsors) : direct, énergique, bienveillant
    IDEA   un tableau de score de padel : trois sets, chaque jour est un set
@@ -77,6 +77,7 @@ button{font:inherit;color:inherit}
 .iconbtn{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--ink);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--pline)}
 .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;border:0;background:none;color:var(--pmut);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+@media(max-width:380px){.tabs a,.tabs button{font-size:11.5px;letter-spacing:-.01em}}
 .tabs [aria-current=page]{color:var(--paper)}
 .tabs [aria-current=page] .ic{color:var(--acc)}
 .sheet{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--paper);overflow-y:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}
@@ -118,6 +119,7 @@ button{font:inherit;color:inherit}
 .pn a.nx{margin-left:auto;padding:8px 10px 8px 16px;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero .hero-top{grid-template-columns:minmax(0,1fr);max-width:none;margin:0;padding-bottom:clamp(28px,4vw,48px)}.hero .scene{aspect-ratio:auto;align-self:end;height:clamp(380px,36vw,520px)}}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:clamp(28px,4vw,56px) max(4vw,16px) 12px;max-width:1260px;margin:0 auto}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sup);margin-bottom:12px}
 .wm{font-size:clamp(34px,4.6vw,62px);line-height:1.04;text-wrap:balance}
@@ -126,9 +128,12 @@ button{font:inherit;color:inherit}
 .hcta .btn.ghost{color:var(--paper);border-color:var(--pline)}
 .forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
 .forp b{color:var(--acc)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:28px;padding-top:22px;border-top:1px solid var(--pline)}
+@media(min-width:1200px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .facts dt{font-size:14px;color:var(--pmut)}
 .facts dd{font-size:18px;font-weight:700;line-height:1.3}
+.forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
+.forp b{color:var(--acc)}
 .scene{position:relative;width:100%;aspect-ratio:1200/430}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:899px){.scene{aspect-ratio:2/1}}
@@ -203,10 +208,11 @@ button{font:inherit;color:inherit}
 .pillar.esprit li::before{color:color-mix(in srgb,var(--sup) 65%,var(--fg))}
 .pillar li{color:var(--fg)}
 @media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
-.gap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:center;margin-top:28px;padding:26px;border-radius:18px;background:var(--ink);color:var(--paper)}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-top:28px;padding:26px;border-radius:18px;background:var(--ink);color:var(--paper)}
 .gap p.g{font:600 clamp(24px,2.8vw,34px)/1.1 var(--fd)}
-.gap .gs{color:var(--pmut)}
-.gap .btn{justify-self:start}
+.gap .gs{color:var(--pmut);margin-top:12px}
+.gap .btn{justify-self:end}
+@media(max-width:760px){.gap .btn{justify-self:start}}
 @media(max-width:760px){.gap{grid-template-columns:minmax(0,1fr)}}
 /* programme */
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -296,22 +302,8 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lform input,.lform select,.lform textarea,.mbox input,.mbox select,.mbox textarea,.tbar input,.tbar select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
 .taskcard .lform input,.taskcard .lform select,.taskcard .lform textarea{border-color:var(--pline);background:color-mix(in srgb,var(--paper) 8%,var(--ink));color:var(--paper)}
 .lform textarea{min-height:120px;resize:vertical}
-.lform fieldset.lint{border:0;padding:0;margin:4px 0 0;display:grid;gap:4px}
-.lform .lint legend{font-size:14px;font-weight:700;padding:0;margin-bottom:4px}
-.lform .lint label.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
-.lform .lint label.opt input{width:24px;min-height:24px;height:24px;flex:none;margin:0;accent-color:var(--acc)}
 .lform .fine{font-size:13px;color:var(--pmut);margin-top:0}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.leadok{font:600 clamp(20px,2.2vw,26px)/1.25 var(--fd)}
-.cta-end{margin-top:28px}
-.tleads{margin-bottom:24px}
-.tleads h3{font-size:22px;margin-bottom:8px}
-.lead-i{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:12px 14px;margin-top:8px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
-.lead-i.done{opacity:.65}
-.lead-i p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.lead-i small{color:var(--mut)}
-.lead-i label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
-.lead-i input{width:22px;height:22px}
 .lform .btn{margin-top:6px;justify-self:start}
 .linkbtn{border:0;background:none;padding:6px 0;min-height:44px;text-decoration:underline;cursor:pointer;justify-self:start;color:inherit;font-size:14px}
 .linkbtn.danger{color:#b4321e}
@@ -381,7 +373,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(prefers-reduced-motion:reduce){.toast,.toast.on{translate:none;transition:opacity 200ms ease}}
 @media(min-width:900px){.toast{bottom:24px}}
 /* marque : palettes et logos en direct (vue interne « Couleurs et logo ») */
-:root{--acc-t:#B54D16;--acct:var(--acc-t)}
+:root{--acc-t:#A9470F;--acct:var(--acc-t)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acct:var(--acc)}}
 :root[data-theme=dark]{--acct:var(--acc)}
 .bnow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-radius:16px;background:var(--ink);color:var(--paper)}
@@ -503,6 +495,8 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   <div class="bh"><a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a><button class="iconbtn lbtn" data-anim type="button"></button></div>
   <nav class="nav" id="nav" aria-label="Menu"></nav>
   <div class="ctl">
+    <p><span lang="fr">Présentation pour</span><span lang="de">Präsentation für</span></p>
+    <div class="seg" data-pseg></div>
     <p><span lang="fr">Langue</span><span lang="de">Sprache</span></p>
     <div class="seg" data-lseg></div>
   </div>
@@ -530,14 +524,17 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         <p class="eyebrow"><span lang="fr">3 SET RETREAT · Padel · Corps · Esprit</span><span lang="de">3 SET RETREAT · Padel · Körper · Geist</span></p>
         <h1 class="wm"><span lang="fr">Progresser au padel. Réduire le risque de blessure. Mieux récupérer.</span><span lang="de">Dein Padel verbessern. Verletzungsrisiko senken. Besser erholen.</span></h1>
         <p class="hlead"><span lang="fr">Un retreat de padel de trois jours pour joueuses et joueurs confirmés, en Valais central.</span><span lang="de">Ein dreitägiges Padel-Retreat für erfahrene Spielende im Mittelwallis.</span></p>
-        <div class="hcta"><a class="btn" href="#equipe"><span lang="fr">Je veux participer</span><span lang="de">Ich will dabei sein</span></a><a class="btn ghost" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Programm ansehen</span></a></div>
+        <p class="forp" data-p="padel"><span lang="fr">Pour votre centre&nbsp;: <b>12 joueurs confirmés</b>, 3 terrains et 7,5 heures de jeu par édition.</span><span lang="de">Für Ihre Halle: <b>12 erfahrene Spielende</b>, 3 Courts und 7,5 Stunden Spiel pro Ausgabe.</span></p>
+        <p class="forp" data-p="hotel"><span lang="fr">Pour votre hôtel&nbsp;: <b>12 hôtes sportifs</b>, deux nuits avec petit-déjeuner, tous au même endroit.</span><span lang="de">Für Ihr Hotel: <b>12 sportliche Gäste</b>, zwei Nächte mit Frühstück, alle am selben Ort.</span></p>
+        <p class="forp" data-p="sponsor"><span lang="fr">Pour votre marque&nbsp;: <b>des joueurs de padel engagés</b>, trois jours au contact de vos produits.</span><span lang="de">Für Ihre Marke: <b>engagierte Padelspielende</b>, drei Tage im Kontakt mit Ihren Produkten.</span></p>
+        <div class="hcta"><a class="btn" href="#partenariat"><span lang="fr">Votre valeur ajoutée</span><span lang="de">Ihr Mehrwert</span></a><a class="btn ghost" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Programm ansehen</span></a></div>
+        <dl class="facts">
+          <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></dd></div>
+          <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
+          <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 joueurs confirmés</span><span lang="de">12 erfahrene Spielende</span></dd></div>
+          <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
+        </dl>
       </div>
-      <dl class="facts">
-        <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></dd></div>
-        <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
-        <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 joueurs confirmés</span><span lang="de">12 erfahrene Spielende</span></dd></div>
-        <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
-      </dl>
     </div>
     <div class="scene" id="scene"></div>
   </div>
@@ -603,7 +600,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       <div class="pillar panel esprit"><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg><h3><span lang="fr">Esprit</span><span lang="de">Geist</span></h3><p class="who"><span lang="fr">Mel et Rémy</span><span lang="de">Mel und Rémy</span></p>
         <ul><li><span lang="fr">Atelier mental</span><span lang="de">Mental-Workshop</span></li><li><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></li><li><span lang="fr">Massages express et taping</span><span lang="de">Express-Massagen und Taping</span></li></ul></div>
     </div>
-    <p class="hint"><span lang="fr">Notre promesse, en mots justes&nbsp;: jouer plus fort, réduire le risque de blessure et mieux récupérer.</span><span lang="de">Unser Versprechen in ehrlichen Worten: stärker spielen, das Verletzungsrisiko senken und besser erholen.</span></p>
+    <p class="hint"><span lang="fr">Notre promesse, en mots justes&nbsp;: mieux jouer, réduire le risque de blessure et mieux récupérer.</span><span lang="de">Unser Versprechen in ehrlichen Worten: besser spielen, das Verletzungsrisiko senken und besser erholen.</span></p>
     <div class="gap">
       <div><p class="g"><span lang="fr">Personne ne réunit padel, prévention, nutrition, mental et récupération en un week-end.</span><span lang="de">Niemand verbindet Padel, Prävention, Ernährung, Mentaltraining und Erholung an einem Wochenende.</span></p><p class="gs"><span lang="fr">Un week-end qui relie le jeu, le corps et l'esprit.</span><span lang="de">Ein Wochenende, das Spiel, Körper und Geist verbindet.</span></p></div>
       <a class="btn" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Zum Programm</span><svg class="ic"><use href="#i-r"/></svg></a>
@@ -620,11 +617,10 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     <div class="days">
       <div class="day on"><div class="dh"><h3><span lang="fr">Vendredi</span><span lang="de">Freitag</span></h3><span>Set 1</span></div>
         <ol class="sch">
-          <li><time>13:00</time><div><b><span lang="fr">Accueil à la halle</span><span lang="de">Empfang in der Halle</span></b></div></li>
-          <li><time>13:00</time><div><b><span lang="fr">Bien s'échauffer pour le padel</span><span lang="de">Richtig aufwärmen für Padel</span></b><small><span lang="fr">30 min, à refaire chez soi</span><span lang="de">30 Min., auch für zu Hause</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
+          <li><time>13:00</time><div><b><span lang="fr">Accueil à la halle et échauffement</span><span lang="de">Empfang in der Halle und Aufwärmen</span></b><small><span lang="fr">Échauffement de 30 min, à refaire chez soi</span><span lang="de">30 Min. Aufwärmen, auch für zu Hause</span></small></div><svg class="pi corps" aria-hidden="true"><use href="#p-corps"/></svg></li>
           <li><time>13:30</time><div><b>Americano</b><small><span lang="fr">1h30, changement de partenaire, formation des équipes</span><span lang="de">1,5 Std., Partnerwechsel, Teams für Samstag</span></small></div><svg class="pi padel" aria-hidden="true"><use href="#p-padel"/></svg></li>
           <li><time>15:00</time><div><b><span lang="fr">Atelier mental avec Mel</span><span lang="de">Mental-Workshop mit Mel</span></b><small><span lang="fr">1h30, théorie courte et exercices à refaire jusqu'au dimanche</span><span lang="de">1,5 Std., kurze Theorie und Übungen bis Sonntag</span></small></div><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></li>
-          <li><time>16:30</time><div><b><span lang="fr">Check-in chez notre partenaire</span><span lang="de">Check-in beim Unterkunftspartner</span></b><small><span lang="fr">Repas du soir libre</span><span lang="de">Abendessen frei</span></small></div></li>
+          <li><time>16:30</time><div><b><span lang="fr">Check-in à l'hôtel partenaire</span><span lang="de">Check-in im Partnerhotel</span></b><small><span lang="fr">Repas du soir libre</span><span lang="de">Abendessen frei</span></small></div></li>
           <li><time>19:00</time><div><b><span lang="fr">Soirée spa</span><span lang="de">Spa-Abend</span></b></div><svg class="pi esprit" aria-hidden="true"><use href="#p-esprit"/></svg></li>
         </ol></div>
       <div class="day"><div class="dh"><h3><span lang="fr">Samedi</span><span lang="de">Samstag</span></h3><span>Set 2</span></div>
@@ -656,7 +652,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 <!-- PARTICIPANTS -->
 <section class="view" data-v="participants">
   <div class="band"><div class="wrap">
-    <div class="vhead"><div><h2><span lang="fr">Pour joueurs confirmés, pas pour débutants</span><span lang="de">Für erfahrene Spielende, nicht für Anfängerinnen und Anfänger</span></h2><p class="lede"><span lang="fr">Un petit groupe de même niveau, qui veut progresser et jouer longtemps sans douleur.</span><span lang="de">Eine kleine Gruppe auf ähnlichem Niveau, die Fortschritte machen und lange schmerzfrei spielen will.</span></p></div></div>
+    <div class="vhead"><div><h2><span lang="fr">Des joueurs confirmés, en petit groupe</span><span lang="de">Erfahrene Spielende in kleiner Gruppe</span></h2><p class="lede"><span lang="fr">Un petit groupe de même niveau, qui veut progresser et jouer longtemps sans douleur.</span><span lang="de">Eine kleine Gruppe auf ähnlichem Niveau, die Fortschritte machen und lange schmerzfrei spielen will.</span></p></div></div>
     <div class="figs">
       <div class="fg hi"><b>12</b><span lang="fr">places par édition, 4 joueurs par terrain</span><span lang="de">Plätze pro Ausgabe, 4 pro Court</span></div>
       <div class="fg"><b>1–3×</b><span lang="fr">par semaine sur le terrain, sans limite d’âge</span><span lang="de">pro Woche auf dem Court, ohne Altersgrenze</span></div>
@@ -689,7 +685,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 <!-- PARTENARIAT -->
 <section class="view" data-v="partenariat">
   <div class="band"><div class="wrap">
-    <div class="ptype"><p><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></p><div class="chips" data-pchips></div></div>
+    <div class="ptype"><p><span lang="fr">Présentation pour</span><span lang="de">Präsentation für</span></p><div class="chips" data-pchips></div></div>
     <div data-p="padel">
       <div class="vhead"><div><h2><span lang="fr">Votre halle, notre retreat</span><span lang="de">Ihre Halle, unser Retreat</span></h2><p class="lede"><span lang="fr">Nous remplissons trois terrains avec des joueurs confirmés, et nous amenons du coaching, de la prévention et de la visibilité.</span><span lang="de">Wir füllen drei Courts mit erfahrenen Spielenden und bringen Coaching, Prävention und Sichtbarkeit.</span></p></div></div>
       <div class="figs">
@@ -739,7 +735,6 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       <li><time><span lang="fr">19–21 mars 2027</span><span lang="de">19.–21. März 2027</span></time><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></li>
       <li><time><span lang="fr">Ensuite</span><span lang="de">Danach</span></time><span lang="fr">Bilan commun et éditions suivantes</span><span lang="de">Gemeinsame Bilanz und weitere Ausgaben</span></li>
     </ol>
-    <div class="cta-end"><a class="btn" href="#equipe" data-lead-partner><span lang="fr">Écrire une demande</span><span lang="de">Anfrage schreiben</span></a></div>
   </div></div>
 </section>
 
@@ -756,31 +751,6 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         <ul><li><span lang="fr">Marketing, vente et communication</span><span lang="de">Marketing, Verkauf und Kommunikation</span></li><li><span lang="fr">Réseaux sociaux</span><span lang="de">Social Media</span></li></ul></div>
     </div>
     <p class="hint"><span lang="fr">Avec 3 coachs de padel de notre halle partenaire le samedi.</span><span lang="de">Am Samstag mit 3 Padel-Coaches unserer Partnerhalle.</span></p>
-    <div class="taskcard" id="leadBox">
-      <div><h3><span lang="fr">Parlons-en</span><span lang="de">Sprechen wir darüber</span></h3></div>
-      <form id="leadForm" class="lform">
-        <label for="ldName"><span lang="fr">Nom</span><span lang="de">Name</span></label>
-        <input id="ldName" name="name" type="text" required maxlength="120" autocomplete="name">
-        <label for="ldOrg"><span lang="fr">Organisation</span><span lang="de">Organisation</span></label>
-        <input id="ldOrg" name="organisation" type="text" maxlength="160" autocomplete="organization">
-        <label for="ldRole"><span lang="fr">Vous êtes</span><span lang="de">Sie sind</span></label>
-        <select id="ldRole" name="role"><option value="joueur"></option><option value="padel"></option><option value="hotel"></option><option value="sponsor"></option><option value="autre"></option></select>
-        <fieldset class="lint" id="ldInt" hidden><legend><span lang="fr">Est-ce que tu participerais&#8239;?</span><span lang="de">Würdest du mitmachen?</span></legend>
-          <label class="opt"><input type="radio" name="interest" value="oui"><span><span lang="fr">Oui, sûrement</span><span lang="de">Ja, sicher</span></span></label>
-          <label class="opt"><input type="radio" name="interest" value="peut-etre"><span><span lang="fr">Peut-être</span><span lang="de">Vielleicht</span></span></label>
-          <label class="opt"><input type="radio" name="interest" value="non"><span><span lang="fr">Plutôt pas</span><span lang="de">Eher nicht</span></span></label>
-        </fieldset>
-        <label for="ldMail"><span lang="fr">E-mail</span><span lang="de">E-Mail</span></label>
-        <input id="ldMail" name="email" type="email" required maxlength="200" autocomplete="email">
-        <label for="ldMsg"><span lang="fr">Message</span><span lang="de">Nachricht</span></label>
-        <textarea id="ldMsg" name="message" required maxlength="2000"></textarea>
-        <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit" id="leadBtn"><span lang="fr">Envoyer la demande</span><span lang="de">Anfrage senden</span></button>
-        <p class="fine"><span lang="fr">Nous utilisons vos données uniquement pour vous répondre.</span><span lang="de">Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.</span></p>
-        <p class="msg err" id="leadErr" role="alert" hidden><span lang="fr">Envoi impossible. Réessayez dans un instant.</span><span lang="de">Senden nicht möglich. Bitte versuchen Sie es gleich nochmals.</span></p>
-      </form>
-      <p class="leadok" id="leadOk" role="status" hidden><span lang="fr">Merci&#8239;! Nous vous répondons rapidement.</span><span lang="de">Danke! Wir melden uns rasch bei Ihnen.</span></p>
-    </div>
   </div></div>
 </section>
 
@@ -821,7 +791,6 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     </div>
 
     <div id="tApp" hidden>
-      <div id="tLeads" class="tleads"></div>
       <div class="tsum" id="tSum"></div>
       <div class="tbar" id="tBar"></div>
       <div id="tList" class="tlist" aria-live="polite"></div>
@@ -863,6 +832,8 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   <div class="sheet-h"><div class="bh"><a class="brand" href="#accueil"><svg viewBox="0 0 300 250"><use href="#logo" width="300" height="250"/></svg><b><span class="b3">3 </span>SET RETREAT</b></a><button class="iconbtn lbtn" data-anim type="button"></button></div><button class="iconbtn" id="closeBtn" type="button" aria-label="×"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <nav class="nav" id="nav2" aria-label="Menu"></nav>
   <div class="ctl" style="margin-top:12px">
+    <p><span lang="fr">Présentation pour</span><span lang="de">Präsentation für</span></p>
+    <div class="seg" data-pseg></div>
     <button class="btn ghost" data-pres type="button" style="margin-top:8px"></button>
     <a class="tlink" href="#taches" data-team><span lang="fr">Accès équipe</span><span lang="de">Team-Zugang</span></a>
   </div>
@@ -899,13 +870,13 @@ const VIEWS=[
  {v:'concept',i:'i-concept',fr:'Concept',de:'Konzept',g:0},
  {v:'programme',i:'i-prog',fr:'Programme',de:'Programm',g:0},
  {v:'participants',i:'i-player',fr:'Participants',de:'Teilnehmende',g:0},
- {v:'equipe',i:'i-team',fr:'Équipe et contact',de:'Team und Kontakt',g:0},
+ {v:'marche',i:'i-market',fr:'Marché',de:'Markt',g:0},
  {v:'partenariat',i:'i-hand',fr:'Partenariat',de:'Partnerschaft',g:1},
- {v:'marche',i:'i-market',fr:'Marché',de:'Markt',g:1},
+ {v:'equipe',i:'i-team',fr:'Équipe',de:'Team',g:1},
  {v:'taches',i:'i-check',fr:'Tâches',de:'Pendenzen',g:2},
  {v:'marque',i:'i-pal',fr:'Variantes',de:'Varianten',g:2}
 ];
-const GROUPS=[{fr:'Le projet',de:'Das Projekt'},{fr:'Partenaires',de:'Partner'},{fr:'Interne',de:'Intern'}];
+const GROUPS=[{fr:'Le projet',de:'Das Projekt'},{fr:'Pour vous',de:'Für Sie'},{fr:'Interne',de:'Intern'}];
 const PT=[{p:'padel',fr:'Centre de padel',de:'Padelhalle'},{p:'hotel',fr:'Hôtel',de:'Hotel'},{p:'sponsor',fr:'Sponsor',de:'Sponsor'}];
 const KEY='3set-partner-app';
 const root=document.documentElement;
@@ -928,11 +899,12 @@ function buildNav(){
  const html=VIEWS.map((x,k)=>{const gh=(k===0||VIEWS[k-1].g!==x.g)?'<p class="grp'+(x.g===2?' int':'')+'"><span lang="fr">'+GROUPS[x.g].fr+'</span><span lang="de">'+GROUPS[x.g].de+'</span></p>':'';
   return gh+'<a href="#'+x.v+'" data-v="'+x.v+'"'+(x.g===2?' class="int"':'')+'><svg class="ic"><use href="#'+x.i+'"/></svg><span lang="fr">'+x.fr+'</span><span lang="de">'+x.de+'</span></a>'}).join('');
  $('#nav').innerHTML=html;$('#nav2').innerHTML=html;
+ $$('[data-pseg]').forEach(el=>el.innerHTML=PT.map(x=>'<button type="button" data-pick="'+x.p+'"><span lang="fr">'+x.fr+'</span><span lang="de">'+x.de+'</span></button>').join(''));
  $$('[data-pchips]').forEach(el=>el.innerHTML=PT.map(x=>'<button type="button" class="chip" data-pick="'+x.p+'"><span lang="fr">'+x.fr+'</span><span lang="de">'+x.de+'</span></button>').join(''));
  $$('[data-lseg]').forEach(el=>el.innerHTML='<button type="button" data-lang="fr">FR</button><button type="button" data-lang="de">DE</button>');
 }
 function setLang(l){st.l=l;root.dataset.l=l;root.lang=l;$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));save();show(true);document.dispatchEvent(new CustomEvent('langchange'))}
-function setP(p){st.p=p;root.dataset.p=p;if(typeof leadSync==='function')leadSync();$$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===p));save()}
+function setP(p){st.p=p;root.dataset.p=p;$$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===p));save()}
 function setPres(on){st.pres=on;root.classList.toggle('pres',on);$$('[data-pres]').forEach(b=>b.innerHTML=on?'<span lang="fr">Quitter la présentation</span><span lang="de">Präsentation beenden</span>':'<span lang="fr">Mode présentation</span><span lang="de">Präsentationsmodus</span>');save();buildPn();if(on&&['#taches','#marque'].includes(location.hash))location.hash='accueil';else show(true)}
 
 function sceneAlpin(){
@@ -966,6 +938,7 @@ function show(keep){
  if(names.includes(v)&&!st.pres&&!st.team&&VIEWS.find(y=>y.v===v).g===2)teamOn();
  if(!names.includes(v)||(intOff()&&VIEWS.find(y=>y.v===v).g===2))v='accueil';
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ if(v==='marque')extraFonts();
  $$('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const x=VIEWS.find(y=>y.v===v);$('#topTitle').textContent=x[st.l];
  document.title='3 SET RETREAT · '+x[st.l];
@@ -978,7 +951,7 @@ function countdown(){const t=new Date();t.setHours(0,0,0,0);const dd=s=>Math.max
 
 /* marque : versions, palettes, typos et logos en direct */
 const PAL=[
- {id:'thermal',name:'Thermal',cur:1,t:'#B54D16',c:{ink:['#10262E','Bleu nuit','Nachtblau'],acc:['#E8793F','Abricot','Aprikose'],sup:['#5FB3B0','Eau thermale','Thermalwasser'],paper:['#F5F0E6','Sable','Sand']},
+ {id:'thermal',name:'Thermal',cur:1,t:'#A9470F',c:{ink:['#10262E','Bleu nuit','Nachtblau'],acc:['#E8793F','Abricot','Aprikose'],sup:['#5FB3B0','Eau thermale','Thermalwasser'],paper:['#F5F0E6','Sable','Sand']},
   pro:['Calme et haut de gamme, l’abricot apporte l’énergie. Fait le lien avec les bains.','Ruhig und hochwertig, die Aprikose bringt Energie. Passt zu den Thermalbädern.'],con:['Proche de beaucoup de marques wellness.','Ähnlich wie viele Wellness-Marken.']},
  {id:'encre',name:'Encre',t:'#9B5C3D',c:{ink:['#171513','Encre','Tinte'],acc:['#C9774F','Argile','Ton'],sup:['#9AB3B9','Brume','Nebel'],paper:['#F2EDE4','Ivoire','Elfenbein']},
   pro:['Luxe et calme, comme un spa haut de gamme. L’argile garde de la chaleur.','Luxuriös und ruhig wie ein hochwertiges Spa. Der Tonton bringt Wärme.'],con:['Moins sportive au premier regard.','Auf den ersten Blick weniger sportlich.']},
@@ -1006,45 +979,6 @@ function ratioB(a,b){const x=lumB(a),y=lumB(b);return (Math.max(x,y)+.05)/(Math.
 function onAccB(p){return ratioB(p.c.acc[0],p.c.ink[0])>=ratioB(p.c.acc[0],p.c.paper[0])?p.c.ink[0]:p.c.paper[0]}
 function biB(a){return '<span lang="fr">'+a[0]+'</span><span lang="de">'+a[1]+'</span>'}
 
-/* Formulaire de demande */
-let leadFromPartner=false;
-function roleSync(){const r=$('#ldRole'),g=$('#ldInt');if(!r||!g)return;const j=r.value==='joueur';g.hidden=!j;if(!j)g.querySelectorAll('input').forEach(i=>i.checked=false)}
-function leadSync(){
- const r=$('#ldRole');if(!r)return;
- const L={joueur:['Joueuse / joueur','Spielerin / Spieler'],padel:['Centre de padel','Padelhalle'],hotel:['Hôtel','Hotel'],sponsor:['Sponsor','Sponsor'],autre:['Autre','Andere']};
- const i=st.l==='de'?1:0;
- [...r.options].forEach(o=>{o.textContent=L[o.value][i]});
- if(!r.dataset.touched){r.value=leadFromPartner&&['padel','hotel','sponsor'].includes(st.p)?st.p:'joueur'}
- roleSync();
-}
-function leadClient(){
- return new Promise(res=>{let n=0;(function t(){
-  if(window.retreatClient)return res(window.retreatClient);
-  if(window.supabase&&window.RETREAT_SUPABASE&&n>=10){const c=window.RETREAT_SUPABASE;return res(window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}))}
-  if(n++>30)return res(null);setTimeout(t,100)})()});
-}
-(function(){
- const f=$('#leadForm');if(!f)return;
- $('#ldRole').addEventListener('change',e=>{e.target.dataset.touched='1';roleSync()});
- document.addEventListener('langchange',leadSync);
- f.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=$('#leadBtn'),err=$('#leadErr'),ok=$('#leadOk'),fr=btn.innerHTML;
-  err.hidden=true;
-  if(f.elements.website.value){f.hidden=true;ok.hidden=false;return}
-  btn.disabled=true;btn.innerHTML=biB(['Envoi…','Wird gesendet…']);
-  let fail=false;
-  try{
-   const c=await leadClient();if(!c)throw 0;
-   const v=k=>f.elements[k].value.trim();
-   const {error}=await c.from('retreat_leads').insert({name:v('name'),organisation:v('organisation')||null,role:f.elements.role.value,interest:(f.elements.role.value==='joueur'&&f.querySelector('input[name=interest]:checked'))?f.querySelector('input[name=interest]:checked').value:null,email:v('email'),message:v('message'),lang:st.l});
-   if(error)throw error;
-  }catch(x){fail=true}
-  btn.disabled=false;btn.innerHTML=fr;
-  if(fail){err.hidden=false;return}
-  f.hidden=true;ok.hidden=false;
- });
-})();
 function badgeB(v,need){if(v>=4.5)return '<span class="ok2">OK</span>';if(v>=3)return '<span class="mid2">'+(need==='g'?'OK':biB(['Grands titres','Grosse Titel']))+'</span>';return '<span class="bad2">'+biB(['Trop faible','Zu schwach'])+'</span>'}
 function useB(id){return '<svg viewBox="0 0 300 250" aria-hidden="true"><use href="#'+id+'" width="300" height="250"/></svg>'}
 function palVars(p){const c=p.c;return '--ink:'+c.ink[0]+';--acc:'+c.acc[0]+';--sup:'+c.sup[0]+';--paper:'+c.paper[0]+';--onacc:'+onAccB(p)+';--acct:'+p.t}
@@ -1054,7 +988,8 @@ function applyPal(id){const p=byId(PAL,id);st.pal=p.id;const r=root.style;
  r.setProperty('--ink',p.c.ink[0]);r.setProperty('--acc',p.c.acc[0]);r.setProperty('--sup',p.c.sup[0]);r.setProperty('--paper',p.c.paper[0]);r.setProperty('--onacc',onAccB(p));r.setProperty('--acc-t',p.t);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.c.ink[0];save();markBrand()}
 function applyLogo(id){const L=byId(LOGOS,id);st.logo=L.id;root.dataset.logo=L.id;$('#logo').innerHTML=L.svg;if(L.id==='vivant')vvDraw(vvM);save();markBrand();vvSync()}
-function applyFont(id){const f=byId(FONTS,id);st.font=f.id;root.style.setProperty('--fd',f.d);root.style.setProperty('--ft',f.t);save();markBrand()}
+let xFonts=0;function extraFonts(){if(xFonts)return;xFonts=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap';document.head.appendChild(l)}
+function applyFont(id){const f=byId(FONTS,id);if(f.id!=='match')extraFonts();st.font=f.id;root.style.setProperty('--fd',f.d);root.style.setProperty('--ft',f.t);save();markBrand()}
 function applyVersion(id){const v=byId(VERS,id);st.ver=v.id;root.dataset.ver=v.id;applyPal(v.pal);applyLogo(v.logo);applyFont(v.font);scene();markBrand()}
 function markBrand(){
  const v=byId(VERS,st.ver),p=byId(PAL,st.pal),L=byId(LOGOS,st.logo),f=byId(FONTS,st.font);
@@ -1082,11 +1017,11 @@ function renderBrand(){
   const checks=[[['Texte sur fond clair','Text auf hellem Grund'],c.ink[0],c.paper[0],'t'],[['Texte des boutons','Buttontext'],oa,c.acc[0],'t'],[['Accent en texte, original','Akzent als Text, Original'],c.acc[0],c.paper[0],'t'],[['Accent en texte, variante '+p.t,'Akzent als Text, Variante '+p.t],p.t,c.paper[0],'t'],[['Accent sur fond foncé','Akzent auf dunklem Grund'],c.acc[0],c.ink[0],'g']];
   return '<article class="pal" data-pc="'+p.id+'"><div class="pal-h"><h3>'+p.name+'</h3>'+(p.cur?tag(['actuelle','aktuell']):'')+'</div>'
   +'<div class="sw">'+['ink','acc','sup','paper'].map(k=>'<div><i style="background:'+c[k][0]+'"></i><b>'+biB([c[k][1],c[k][2]])+'</b><code>'+c[k][0]+'</code></div>').join('')+'</div>'
-  +'<div class="pv" style="'+palVars(p)+'"><div class="pv-d">'+useB('logo')+'<p class="h">'+biB(['Trois jours. Trois sets.','Drei Tage. Drei Sätze.'])+'</p><span class="cta">'+biB(['S’inscrire','Anmelden'])+'</span></div><div class="pv-l"><span class="d">19–21.03.2027</span><span>'+biB(['Jouer plus fort et mieux récupérer.','Stärker spielen, besser erholen.'])+'</span><span class="bar"></span></div></div>'
+  +'<div class="pv" style="'+palVars(p)+'"><div class="pv-d">'+useB('logo')+'<p class="h">'+biB(['Trois jours. Trois sets.','Drei Tage. Drei Sätze.'])+'</p><span class="cta">'+biB(['S’inscrire','Anmelden'])+'</span></div><div class="pv-l"><span class="d">19–21.03.2027</span><span>'+biB(['Mieux jouer et mieux récupérer.','Besser spielen, besser erholen.'])+'</span><span class="bar"></span></div></div>'
   +'<p class="pro">+ '+biB(p.pro)+'</p><p class="con">– '+biB(p.con)+'</p>'
   +'<ul class="cc">'+checks.map(k=>{const v=ratioB(k[1],k[2]);return '<li><span class="sq" style="background:'+k[2]+';color:'+k[1]+'">Aa</span>'+biB(k[0])+'<span class="r">'+v.toFixed(2).replace('.',',')+':1</span>'+badgeB(v,k[3])+'</li>'}).join('')+'</ul>'
   +'<div class="acts2"><button class="btn" type="button" data-apal="'+p.id+'"></button></div></article>'}).join('');
- if($('#fonts'))$('#fonts').innerHTML=FONTS.map(f=>'<article class="fc" data-fc="'+f.id+'"><div class="pal-h"><h3>'+f.n+'</h3>'+(f.cur?tag(['actuelle','aktuell']):'')+'</div><p class="fd" style="font-family:'+f.d+'">'+biB(['Trois jours. Trois sets.','Drei Tage. Drei Sätze.'])+'</p><p class="ft" style="font-family:'+f.t+'">'+biB(['Un week-end pour jouer plus fort, réduire le risque de blessure et mieux récupérer.','Ein Wochenende, um stärker zu spielen, das Verletzungsrisiko zu senken und besser zu erholen.'])+'</p><p class="fn">'+f.fn+' · SIL OFL 1.1</p><p>'+biB(f.x)+'</p><div class="acts2"><button class="btn" type="button" data-afont="'+f.id+'"></button></div></article>').join('');
+ if($('#fonts'))$('#fonts').innerHTML=FONTS.map(f=>'<article class="fc" data-fc="'+f.id+'"><div class="pal-h"><h3>'+f.n+'</h3>'+(f.cur?tag(['actuelle','aktuell']):'')+'</div><p class="fd" style="font-family:'+f.d+'">'+biB(['Trois jours. Trois sets.','Drei Tage. Drei Sätze.'])+'</p><p class="ft" style="font-family:'+f.t+'">'+biB(['Un week-end pour mieux jouer, réduire le risque de blessure et mieux récupérer.','Ein Wochenende, um besser zu spielen, das Verletzungsrisiko zu senken und besser zu erholen.'])+'</p><p class="fn">'+f.fn+' · SIL OFL 1.1</p><p>'+biB(f.x)+'</p><div class="acts2"><button class="btn" type="button" data-afont="'+f.id+'"></button></div></article>').join('');
  if($('#logos'))$('#logos').innerHTML=LOGOS.map(L=>{const s=useB('lg-'+L.id);
   return '<article class="lg" data-lc="'+L.id+'"><div class="lg-main">'+s+'<div><b>'+(L.id==='vivant'?'':'3 ')+'SET RETREAT</b><small>'+biB(['Padel · Corps · Esprit','Padel · Körper · Geist'])+'</small></div></div>'
   +'<div class="lg-row"><figure class="lt">'+s+'<figcaption>'+biB(['Fond clair','Heller Grund'])+'</figcaption></figure><figure class="mn">'+s+'<figcaption>'+biB(['Une couleur','Einfarbig'])+'</figcaption></figure><figure class="px">'+s+'<figcaption>24&nbsp;px</figcaption></figure><figure class="ap"><span>'+s+'</span><figcaption>'+biB(['Icône','App-Icon'])+'</figcaption></figure></div>'
@@ -1166,8 +1101,7 @@ function vvSet(on,init){vvOn=on;if(!init){st.anim=on;save()}vvSync();
 function vvInit(){const r=matchMedia('(prefers-reduced-motion: reduce)').matches;vvSet(st.anim===undefined?!r:!!st.anim,true)}
 function sceneVivant(){
  $('#scene').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="480" style="fill:var(--ink)"/>'
- +'<path d="M-40 500A560 560 0 0 1 470 -30" fill="none" style="stroke:var(--acc)" stroke-width="64" stroke-linecap="round" opacity=".16"/>'
- +'<path d="M880 500A170 170 0 0 1 1220 500" fill="none" style="stroke:var(--paper)" stroke-width="64" opacity=".1"/>'
+  +'<path d="M880 500A170 170 0 0 1 1220 500" fill="none" style="stroke:var(--paper)" stroke-width="64" opacity=".1"/>'
  +'<circle cx="1050" cy="110" r="86" style="fill:var(--sup)" opacity=".2"/>'
  +'<g transform="translate(534,167.6) scale(0.33)"><path d="M209,34 C208,38 205,48 203,55 C201,62 199,69 197,76 C196,83 194,90 192,97 C190,104 188,111 186,118 C184,125 181,132 179,139 C177,146 175,153 173,160 C171,167 169,174 167,181 C165,188 163,195 161,202 C159,209 157,216 154,223 C152,230 150,237 148,244 C146,251 144,258 142,265 C140,272 138,279 136,286 C134,293 131,300 129,307 C127,314 125,321 123,328 C121,335 119,342 117,349 C115,356 111,363 111,370 C112,376 116,382 120,388 C124,394 129,400 133,406 C137,411 142,417 146,423 C150,429 154,435 158,441 C163,447 167,453 171,459 C175,466 178,472 182,478 C186,484 190,490 194,497 C197,503 201,509 205,515 C208,522 212,528 215,534 C219,541 222,547 226,554 C229,560 232,567 236,573 C239,580 242,586 245,593 C248,600 251,606 254,613 C257,619 260,626 263,633 C266,639 269,646 271,653 C274,660 277,667 279,673 C282,680 285,687 287,694 C290,701 292,707 294,714 C297,721 299,728 301,735 C304,742 306,749 308,756 C310,763 312,770 314,777 C316,784 318,791 320,798 C322,805 325,815 326,819" fill="none" style="stroke:var(--paper)" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/><path d="M110,375 C108,378 104,389 101,396 C97,403 94,410 91,416 C88,423 85,430 82,437 C78,444 75,451 72,458 C69,465 65,471 62,478 C59,485 56,492 52,499 C49,506 46,512 42,519 C39,526 36,533 32,540 C29,546 26,553 22,560 C19,567 15,574 12,580 C8,587 5,594 1,600 C-2,607 -6,614 -9,621 C-13,627 -16,634 -20,641 C-24,647 -27,654 -31,661 C-34,667 -38,674 -42,681 C-46,687 -49,694 -53,700 C-57,707 -61,713 -65,720 C-68,727 -72,733 -76,740 C-80,746 -86,756 -88,759" fill="none" style="stroke:var(--paper)" stroke-width="104" stroke-linecap="round"/><path d="M-70,272 L-78,243 L-83,215 L-87,186 L-89,157 L-90,128 L-89,99 L-86,70 L-82,42 L-76,14 L-68,-14 L-59,-41 L-48,-67 L-35,-93 L-21,-117 L-5,-140 L12,-162 L31,-182 L51,-200 L73,-216 L95,-229 L119,-239 L143,-247 L168,-251 L192,-252 L217,-250 L240,-245 L263,-236 L285,-225 L306,-212 L325,-196 L343,-179 L359,-159 L374,-139 L388,-117 L400,-94 L410,-70 L420,-45 L428,-20 L435,7 L536,-20 L527,-50 L517,-81 L504,-111 L490,-140 L473,-169 L454,-196 L433,-222 L409,-246 L383,-268 L355,-287 L324,-303 L292,-316 L258,-324 L224,-328 L189,-327 L155,-322 L123,-312 L92,-299 L64,-282 L37,-262 L14,-240 L-7,-216 L-26,-191 L-43,-165 L-58,-137 L-70,-109 L-81,-80 L-90,-51 L-97,-22 L-103,8 L-107,38 L-109,68 L-110,98 L-110,128 L-108,158 L-105,188 L-100,218 L-94,247 L-86,276 Z" style="fill:var(--acc)"/><circle cx="485" cy="-7" r="52" style="fill:var(--acc)"/><circle cx="-78" cy="274" r="8" style="fill:var(--acc)"/><circle cx="250" cy="-136" r="82" style="fill:var(--sup)"/></g></svg>';
 }
@@ -1187,18 +1121,17 @@ if(!LOGOS.some(L=>L.id===st.logo))st.logo='vivant';
 root.dataset.ver=st.ver;injectLogos();renderBrand();applyPal(st.pal||'thermal');applyLogo(st.logo);applyFont(st.font||'match');vvInit();
 
 buildNav();scene();countdown();
-root.dataset.l=st.l;root.lang=st.l;setP(st.p);leadSync();
+root.dataset.l=st.l;root.lang=st.l;setP(st.p);
 $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===st.l));
 root.classList.toggle('pres',st.pres);root.classList.toggle('team',!!st.team);save();
 $$('[data-pres]').forEach(b=>b.innerHTML=st.pres?'<span lang="fr">Quitter la présentation</span><span lang="de">Präsentation beenden</span>':'<span lang="fr">Mode présentation</span><span lang="de">Präsentationsmodus</span>');
 buildPn();show();
-addEventListener('hashchange',()=>{if(location.hash!=='#equipe'&&leadFromPartner){leadFromPartner=false;leadSync()}show()});
+addEventListener('hashchange',()=>show());
 /* programme sur mobile : un jour à la fois, choisi par onglets */
 function selDay(i){$$('.dtabs [data-day]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.day===i)));$$('.days>.day').forEach((d,k)=>d.classList.toggle('on',k===i))}
 document.addEventListener('click',e=>{const b=e.target.closest('.dtabs [data-day]');if(b)selDay(+b.dataset.day)});
 document.addEventListener('touchstart',()=>{},{passive:true});/* iOS : active :active au toucher */
 document.addEventListener('click',e=>{
- const lp=e.target.closest('[data-lead-partner]');if(lp){leadFromPartner=true;const r=$('#ldRole');if(r)delete r.dataset.touched;leadSync()}
  const pk=e.target.closest('[data-pick]');if(pk){setP(pk.dataset.pick);return}
  const lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
  if(e.target.closest('[data-pres]')){setPres(!st.pres);return}
