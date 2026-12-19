@@ -137,7 +137,9 @@ button{font:inherit;color:inherit}
 .scene{position:relative;width:100%;aspect-ratio:1200/430}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene>.s3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 600ms cubic-bezier(.23,1,.32,1)}
-.scene.is3d>.s3d{opacity:1}.scene.is3d>svg{visibility:hidden;transition:visibility 0s 600ms}
+.scene.is3d>.s3d{opacity:1}
+/* la 3D va se charger : on ne montre pas l'image plate entre-temps (elle revient seulement si la 3D ne démarre pas) */
+.scene.will3d>svg,.scene.is3d>svg{visibility:hidden}
 @media(max-width:899px){.scene{aspect-ratio:auto;height:clamp(200px,48vw,280px)}}
 @media(max-width:600px){.hero-top{grid-template-columns:minmax(0,1fr)}}
 .g1{stop-color:var(--ink)}
@@ -1140,7 +1142,9 @@ if(!LOGOS.some(L=>L.id===st.logo))st.logo='vivant';
 {const v=VERS.find(x=>x.id===st.ver);st.pal=v.pal;st.logo=v.logo;st.font=v.font}/* trois variantes : couleurs et typo suivent toujours la variante */
 root.dataset.ver=st.ver;injectLogos();renderBrand();applyPal(st.pal||'thermal');applyLogo(st.logo);applyFont(st.font||'match');vvInit();
 
-buildNav();scene();countdown();
+buildNav();
+(()=>{const sc=$('#scene');if(!sc||!window.WebGLRenderingContext||!('noModule' in HTMLScriptElement.prototype))return;sc.classList.add('will3d');setTimeout(()=>{if(!sc.classList.contains('is3d'))sc.classList.remove('will3d')},5000)})();
+scene();countdown();
 root.dataset.l=st.l;root.lang=st.l;setP(st.p);
 $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===st.l));
 root.classList.toggle('pres',st.pres);root.classList.toggle('team',!!st.team);save();

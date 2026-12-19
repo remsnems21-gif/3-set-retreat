@@ -160,7 +160,7 @@ function start(){
  function size(){const r=host.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;
   /* sur un cadre étroit, on recule pour garder tout le 3 */
   /* recule juste assez pour que tout le personnage tienne dans le cadre, avec une marge */
-  const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));baseDist=Math.max(6.9/tf,4.6/(tf*camera.aspect));camera.updateProjectionMatrix();kick();if(!run)requestAnimationFrame(frame)}
+  const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));baseDist=Math.max(7.5/tf,4.8/(tf*camera.aspect));camera.updateProjectionMatrix();kick();if(!run)requestAnimationFrame(frame)}
  function mount(){
   const want=verOk();
   if(!want){cv.remove();host.classList.remove('is3d');mounted=false;return}
