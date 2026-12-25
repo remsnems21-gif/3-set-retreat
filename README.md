@@ -14,6 +14,7 @@ Die Pendenzen liegen in Supabase (Projekt `3-set-retreat`, Region Zürich), nich
 | `site/index.html` | Die ganze App (Pitch und Team-Bereich) |
 | `site/team.js` | Login und Pendenzliste (Supabase) |
 | `site/supabase-config.js` | Projekt-URL und öffentlicher Browser-Schlüssel |
+| `site/vendor/` | Schriften, three.js und supabase-js 2.45.4 lokal; öffentliche Seiten laden nichts von Drittservern |
 | `supabase/setup.sql` | Tabellen, Rechte (RLS), Realtime |
 | `.github/workflows/pages.yml` | Veröffentlichung auf GitHub Pages bei jedem Push auf `main` |
 

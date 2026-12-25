@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap">
+<link rel="preload" href="vendor/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 /* VOICE  pitch aux partenaires (halles, hôtels, sponsors) : direct, énergique, bienveillant
    IDEA   un tableau de score de padel : trois sets, chaque jour est un set
@@ -914,6 +914,10 @@ const names=VIEWS.map(x=>x.v);
 function intOff(){return st.pres||!st.team}
 /* mode équipe : lien « Accès équipe », lien direct vers #taches/#marque ou session connectée */
 function teamOn(){if(st.team)return;st.team=true;document.documentElement.classList.add('team');save()}
+/* base de données : chargée seulement pour l'équipe ou pour un lien d'invitation / de mot de passe */
+let teamReq=false;
+function loadTeam(){if(teamReq)return;teamReq=true;['vendor/supabase.js','supabase-config.js?v=dev','team.js?v=dev'].forEach(src=>{const s=document.createElement('script');s.src=src;s.async=false;document.body.appendChild(s)})}
+if(/(^#|&)(access_token|error_description|type)=/.test(location.hash))loadTeam();
 addEventListener('retreat-session',()=>{if(!st.team){teamOn();show(true)}});
 function visible(){return VIEWS.filter(x=>!(intOff()&&x.g===2))}
 
@@ -959,8 +963,8 @@ function show(keep){
  let v=location.hash.slice(1);
  if(names.includes(v)&&!st.pres&&!st.team&&VIEWS.find(y=>y.v===v).g===2)teamOn();
  if(!names.includes(v)||(intOff()&&VIEWS.find(y=>y.v===v).g===2))v='accueil';
+ if(!intOff())loadTeam();
  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
- if(v==='marque')extraFonts();
  $$('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const x=VIEWS.find(y=>y.v===v);$('#topTitle').textContent=x[st.l];
  document.title='3 SET RETREAT · '+x[st.l];
@@ -1010,8 +1014,7 @@ function applyPal(id){const p=byId(PAL,id);st.pal=p.id;const r=root.style;
  r.setProperty('--ink',p.c.ink[0]);r.setProperty('--acc',p.c.acc[0]);r.setProperty('--sup',p.c.sup[0]);r.setProperty('--paper',p.c.paper[0]);r.setProperty('--onacc',onAccB(p));r.setProperty('--acc-t',p.t);
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.c.ink[0];save();markBrand()}
 function applyLogo(id){const L=byId(LOGOS,id);st.logo=L.id;root.dataset.logo=L.id;$('#logo').innerHTML=L.svg;if(L.id==='vivant')vvDraw(vvM);save();markBrand();vvSync()}
-let xFonts=0;function extraFonts(){if(xFonts)return;xFonts=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap';document.head.appendChild(l)}
-function applyFont(id){const f=byId(FONTS,id);if(f.id!=='match')extraFonts();st.font=f.id;root.style.setProperty('--fd',f.d);root.style.setProperty('--ft',f.t);save();markBrand()}
+function applyFont(id){const f=byId(FONTS,id);st.font=f.id;root.style.setProperty('--fd',f.d);root.style.setProperty('--ft',f.t);save();markBrand()}
 function applyVersion(id){const v=byId(VERS,id);st.ver=v.id;root.dataset.ver=v.id;applyPal(v.pal);applyLogo(v.logo);applyFont(v.font);scene();markBrand()}
 function markBrand(){
  const v=byId(VERS,st.ver),p=byId(PAL,st.pal),L=byId(LOGOS,st.logo),f=byId(FONTS,st.font);
@@ -1173,9 +1176,6 @@ document.addEventListener('keydown',e=>{
 });
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="supabase-config.js?v=dev"></script>
-<script src="team.js?v=dev"></script>
 <script type="module" src="hero3d.js?v=dev"></script>
 </body>
 </html>
