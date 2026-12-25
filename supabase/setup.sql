@@ -84,7 +84,29 @@ create policy "members add tasks" on public.retreat_tasks for insert to authenti
 create policy "members edit tasks" on public.retreat_tasks for update to authenticated using ((select private.is_retreat_member())) with check ((select private.is_retreat_member()));
 create policy "members delete tasks" on public.retreat_tasks for delete to authenticated using ((select private.is_retreat_member()));
 
-revoke all on public.retreat_members, public.retreat_tasks from anon;
+-- Anfragen aus dem früheren Formular (seit 19.12.2026 nicht mehr in der App). Tabelle bleibt, öffentliches Schreiben ist geschlossen.
+create table if not exists public.retreat_leads (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  name text not null check (char_length(name) between 1 and 120),
+  organisation text check (organisation is null or char_length(organisation) <= 160),
+  role text check (role in ('joueur','padel','hotel','sponsor','autre')),
+  interest text check (interest in ('oui','peut-etre','non')),
+  email text not null check (char_length(email) <= 200 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  message text not null check (char_length(message) between 1 and 2000),
+  lang text check (lang in ('fr','de')),
+  handled boolean not null default false
+);
+alter table public.retreat_leads enable row level security;
+drop policy if exists "retreat_leads_insert" on public.retreat_leads;
+drop policy if exists "retreat_leads_select" on public.retreat_leads;
+drop policy if exists "retreat_leads_update" on public.retreat_leads;
+create policy "retreat_leads_select" on public.retreat_leads for select to authenticated using ((select private.is_retreat_member()));
+create policy "retreat_leads_update" on public.retreat_leads for update to authenticated using ((select private.is_retreat_member())) with check ((select private.is_retreat_member()));
+
+revoke all on public.retreat_members, public.retreat_tasks, public.retreat_leads from anon;
+revoke all on public.retreat_leads from authenticated;
+grant select, update on public.retreat_leads to authenticated;
 revoke all on public.retreat_members from authenticated;
 grant select on public.retreat_members to authenticated;
 grant select, insert, update, delete on public.retreat_tasks to authenticated;
