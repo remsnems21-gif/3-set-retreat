@@ -15,7 +15,9 @@
       badLogin: "E-mail ou mot de passe incorrect.", needBoth: "Indique ton e-mail et ton mot de passe.", needEmail: "Indique d'abord ton e-mail.",
       resetSent: "Si ce compte existe, un e-mail de réinitialisation est parti.", pwShort: "Au moins 10 caractères.", pwDiff: "Les deux mots de passe ne correspondent pas.",
       pwOk: "Mot de passe enregistré.", needTitle: "Indique la tâche.", fail: "Échec, réessaie. ", offline: "Connexion à la base impossible.",
-      foot: (n, m) => n + " tâches au total · " + m + " affichées · mise à jour en direct", updated: "modifié", grpLate: "En retard", grpWeek: "Cette semaine et la suivante", grpLater: "Plus tard", grpNone: "Sans date", grpDone: "Faites"
+      foot: (n, m) => n + " tâches au total · " + m + " affichées · mise à jour en direct", updated: "modifié", grpLate: "En retard", grpWeek: "Cette semaine et la suivante", grpLater: "Plus tard", grpNone: "Sans date", grpDone: "Faites", statusOf: "Statut\u202f: ",
+      someone: "Quelqu'un", nothing: "vide", gone: "Cette tâche a été supprimée entre-temps.", fields: { title: "Tâche", owner: "Responsable", due: "Échéance", status: "Statut", priority: "Priorité", category: "Catégorie", notes: "Notes" },
+      conflict: (who, list) => who + " a modifié entre-temps\u202f: " + list + ". Enregistre encore une fois pour garder ta version."
     },
     de: {
       open: "Offen", inprog: "In Arbeit", blocked: "Blockiert", done: "Erledigt", all: "Alle", late: "Überfällig", news: "Neu seit deinem letzten Besuch",
@@ -26,7 +28,9 @@
       badLogin: "E-Mail oder Passwort falsch.", needBoth: "Bitte E-Mail und Passwort eingeben.", needEmail: "Bitte zuerst die E-Mail eingeben.",
       resetSent: "Falls das Konto existiert, ist eine E-Mail zum Zurücksetzen unterwegs.", pwShort: "Mindestens 10 Zeichen.", pwDiff: "Die beiden Passwörter stimmen nicht überein.",
       pwOk: "Passwort gespeichert.", needTitle: "Bitte die Aufgabe eingeben.", fail: "Fehlgeschlagen, bitte nochmals. ", offline: "Keine Verbindung zur Datenbank.",
-      foot: (n, m) => n + " Pendenzen total · " + m + " angezeigt · live aktualisiert", updated: "geändert", grpLate: "Überfällig", grpWeek: "Diese und nächste Woche", grpLater: "Später", grpNone: "Ohne Datum", grpDone: "Erledigt"
+      foot: (n, m) => n + " Pendenzen total · " + m + " angezeigt · live aktualisiert", updated: "geändert", grpLate: "Überfällig", grpWeek: "Diese und nächste Woche", grpLater: "Später", grpNone: "Ohne Datum", grpDone: "Erledigt", statusOf: "Status: ",
+      someone: "Jemand", nothing: "leer", gone: "Diese Pendenz wurde inzwischen gelöscht.", fields: { title: "Aufgabe", owner: "Verantwortlich", due: "Fällig", status: "Status", priority: "Priorität", category: "Kategorie", notes: "Notizen" },
+      conflict: (who, list) => who + " hat inzwischen geändert: " + list + ". Nochmals speichern, um deine Version zu behalten."
     }
   };
   const t = (k) => T[lang()][k];
@@ -40,7 +44,7 @@
   const opts = (list, sel) => list.map((v) => '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(lbl(v)) + "</option>").join("");
 
   const el = { auth: $("#tAuth"), pw: $("#tPw"), pending: $("#tPending"), app: $("#tApp"), user: $("#tUser") };
-  let client = null, me = null, members = {}, tasks = [], since = null, channel = null, needPw = false, editing = null, delArmed = false, booted = false;
+  let client = null, me = null, members = {}, tasks = [], since = null, channel = null, needPw = false, editing = null, delArmed = false, booted = false, barLang = null, picking = false, listStale = false;
   const f = { st: "open", owner: "", cat: "", q: "", mine: false, news: false, late: false };
 
   let tt;
@@ -69,7 +73,7 @@
   async function onSession(session) {
     if (!session) { me = null; stopLive(); view("auth"); return; }
     window.dispatchEvent(new Event("retreat-session"));
-    if (needPw) { view("pw"); return; }
+    if (needPw) { if (location.hash !== "#taches") location.hash = "taches"; view("pw"); return; } // supabase-js leert den Hash nach dem Einlösen des Links
     if (booted && me && me.id === session.user.id) return;
     const { data, error } = await client.from("retreat_members").select("user_id, display_name");
     if (error) { view("auth"); msg("#lMsg", t("offline") + " " + error.message, true); return; }
@@ -78,13 +82,25 @@
     renderUser(session.user.email, name);
     if (!name) { me = null; view("pending"); return; }
     me = { id: session.user.id, name };
-    const key = "retreat-seen-" + me.id;
-    try { since = Number(localStorage.getItem(key)) || null; localStorage.setItem(key, String(Date.now())); } catch (e) { since = null; }
+    startVisit();
     booted = true;
     view("app");
     await load();
     startLive();
   }
+
+  // «Neu seit deinem letzten Besuch»: Ein neuer Besuch beginnt erst nach 30 Minuten ohne offene App, Neuladen zählt nicht.
+  const VISIT_GAP = 30 * 60e3;
+  function startVisit() {
+    const seenKey = "retreat-seen-" + me.id, sinceKey = "retreat-since-" + me.id;
+    try {
+      const last = Number(localStorage.getItem(seenKey)) || null, base = Number(localStorage.getItem(sinceKey)) || null;
+      since = last && base && Date.now() - last < VISIT_GAP ? base : last;
+      if (since) localStorage.setItem(sinceKey, String(since));
+    } catch (e) { since = null; }
+    markSeen();
+  }
+  function markSeen() { if (me) try { localStorage.setItem("retreat-seen-" + me.id, String(Date.now())); } catch (e) { /* Speicher gesperrt */ } }
 
   function renderUser(email, name) {
     el.user.innerHTML = '<span>' + esc(t("hello")) + " <b>" + esc(name || email) + "</b></span>" + '<button class="btn ghost" type="button" id="pwBtn">' + esc(t("pwBtn")) + "</button>" + '<button class="btn ghost" type="button" id="logoutBtn">' + esc(t("logout")) + "</button>";
@@ -96,11 +112,12 @@
     tasks = data || [];
     render();
   }
+  function put(rec) { const i = tasks.findIndex((x) => x.id === rec.id); if (i >= 0) tasks[i] = rec; else tasks.push(rec); }
   function startLive() {
     if (channel) return;
     channel = client.channel("retreat-tasks").on("postgres_changes", { event: "*", schema: "public", table: "retreat_tasks" }, (p) => {
       if (p.eventType === "DELETE") tasks = tasks.filter((x) => x.id !== p.old.id);
-      else { const i = tasks.findIndex((x) => x.id === p.new.id); if (i >= 0) tasks[i] = p.new; else tasks.push(p.new); }
+      else put(p.new);
       if (p.new && p.new.updated_by && me && p.new.updated_by !== me.id) toast(t("update"));
       render();
     }).subscribe();
@@ -136,26 +153,41 @@
     });
   }
 
-  function render() {
-    if (!me) return;
-    const c = { open: 0, prog: 0, blk: 0, done: 0, late: 0, news: 0 };
-    tasks.forEach((x) => { if (isOpen(x)) c.open++; if (x.status === "En cours") c.prog++; if (x.status === "Bloqué") c.blk++; if (x.status === "Fait") c.done++; if (isLate(x)) c.late++; if (fresh(x)) c.news++; });
-    const tile = (key, n, label, hi, pressed) => '<button type="button" data-sum="' + key + '" class="' + (hi ? "hi" : "") + '" aria-pressed="' + pressed + '"><b>' + n + "</b><span>" + esc(label) + "</span></button>";
-    $("#tSum").innerHTML = tile("news", c.news, t("news"), true, f.news) + tile("open", c.open, t("open"), false, f.st === "open" && !f.late && !f.news) + tile("late", c.late, t("late"), false, f.late) + tile("En cours", c.prog, t("inprog"), false, f.st === "En cours") + tile("Bloqué", c.blk, t("blocked"), false, f.st === "Bloqué") + tile("Fait", c.done, t("done"), false, f.st === "Fait");
-
+  // Kacheln und Filterleiste werden nur einmal pro Sprache aufgebaut, danach ändern sich nur Zahlen und Zustände.
+  // So behält das Suchfeld den Fokus, wenn eine Änderung von anderen eintrifft.
+  function buildBar() {
+    barLang = lang();
+    const tiles = [["news", t("news")], ["open", t("open")], ["late", t("late")], ["En cours", t("inprog")], ["Bloqué", t("blocked")], ["Fait", t("done")]];
+    $("#tSum").innerHTML = tiles.map(([k, l]) => '<button type="button" data-sum="' + k + '" class="' + (k === "news" ? "hi" : "") + '"><b></b><span>' + esc(l) + "</span></button>").join("");
     const stChips = [["open", t("open")], ["En cours", t("inprog")], ["Bloqué", t("blocked")], ["Fait", t("done")], ["all", t("all")]];
     $("#tBar").innerHTML =
-      '<div class="chips">' + stChips.map(([k, l]) => '<button type="button" class="chip" data-st="' + esc(k) + '" aria-pressed="' + (f.st === k) + '">' + esc(l) + "</button>").join("") +
-      '<button type="button" class="chip" data-tog="mine" aria-pressed="' + f.mine + '">' + esc(t("mine")) + "</button>" +
-      '<button type="button" class="chip" data-tog="news" aria-pressed="' + f.news + '">' + esc(t("onlyNews")) + "</button></div>" +
+      '<div class="chips">' + stChips.map(([k, l]) => '<button type="button" class="chip" data-st="' + esc(k) + '">' + esc(l) + "</button>").join("") +
+      '<button type="button" class="chip" data-tog="mine">' + esc(t("mine")) + "</button>" +
+      '<button type="button" class="chip" data-tog="news">' + esc(t("onlyNews")) + "</button></div>" +
       '<input id="fQ" type="search" placeholder="' + esc(t("search")) + '" aria-label="' + esc(t("search")) + '" value="' + esc(f.q) + '">' +
       '<select id="fOwner" aria-label="' + esc(t("allOwners")) + '"><option value="">' + esc(t("allOwners")) + "</option>" + opts(OWNERS, f.owner) + "</select>" +
       '<select id="fCat" aria-label="' + esc(t("allCats")) + '"><option value="">' + esc(t("allCats")) + "</option>" + opts(CATS, f.cat) + "</select>" +
       '<button type="button" class="btn" id="addBtn">+ ' + esc(t("add")) + "</button>";
+  }
+
+  function render() {
+    if (!me) return;
+    if (barLang !== lang()) buildBar();
+    const n = { news: 0, open: 0, late: 0, "En cours": 0, "Bloqué": 0, "Fait": 0 };
+    tasks.forEach((x) => { if (isOpen(x)) n.open++; if (x.status !== "À faire") n[x.status]++; if (isLate(x)) n.late++; if (fresh(x)) n.news++; });
+    const pressed = { news: f.news, open: f.st === "open" && !f.late && !f.news, late: f.late };
+    document.querySelectorAll("#tSum [data-sum]").forEach((b) => { const k = b.dataset.sum; b.querySelector("b").textContent = n[k]; b.setAttribute("aria-pressed", k in pressed ? pressed[k] : f.st === k); });
+    document.querySelectorAll("#tBar [data-st]").forEach((b) => b.setAttribute("aria-pressed", f.st === b.dataset.st));
+    document.querySelectorAll("#tBar [data-tog]").forEach((b) => b.setAttribute("aria-pressed", f[b.dataset.tog]));
     renderList();
   }
 
+  // Solange jemand gerade einen Status auswählt, wird die Liste nicht ersetzt (sonst schliesst sich die Auswahl).
   function renderList() {
+    if (picking) { listStale = true; return; }
+    listStale = false;
+    const box = $("#tList"), a = box.contains(document.activeElement) ? document.activeElement : null;
+    const back = a && (a.dataset.id ? '.stsel[data-id="' + a.dataset.id + '"]' : a.dataset.edit ? (a.classList.contains("ttl") ? ".ttl" : ".iconbtn") + '[data-edit="' + a.dataset.edit + '"]' : null);
     const list = filtered();
     const td = today(), in14 = new Date(td); in14.setDate(in14.getDate() + 14);
     const groups = [[t("grpLate"), []], [t("grpWeek"), []], [t("grpLater"), []], [t("grpNone"), []], [t("grpDone"), []]];
@@ -169,7 +201,8 @@
     groups[4][1].sort((a, b) => Date.parse(b.done_at || b.updated_at) - Date.parse(a.done_at || a.updated_at));
     [0, 1, 2].forEach((i) => groups[i][1].sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : PRIO.indexOf(a.priority) - PRIO.indexOf(b.priority))));
     const html = groups.filter(([, g]) => g.length).map(([h, g]) => '<h3 class="grp-h">' + esc(h) + " · " + g.length + "</h3>" + g.map(row).join("")).join("");
-    $("#tList").innerHTML = html || '<p class="empty">' + esc(t("empty")) + "</p>";
+    box.innerHTML = html || '<p class="empty">' + esc(t("empty")) + "</p>";
+    if (back) box.querySelector(back)?.focus({ preventScroll: true });
     $("#tFoot").textContent = t("foot")(tasks.length, list.length);
   }
 
@@ -180,43 +213,81 @@
     const due = x.due ? '<span class="due' + (late ? " late" : "") + '">' + esc(fmtDate(x.due)) + (late ? "<small>" + esc(t("lateTag")) + "</small>" : "") + "</span>" : '<span class="due"><small>' + esc(t("noDate")) + "</small></span>";
     const who = x.updated_by && members[x.updated_by] ? '<span class="tag who">' + esc(t("updated")) + " " + esc(t("by")) + " " + esc(members[x.updated_by]) + " · " + esc(fmtWhen(x.updated_at)) + "</span>" : "";
     return '<article class="task' + (isOpen(x) ? "" : " done") + (fr ? " fresh" : "") + '">' +
-      '<div class="tl"><select class="stsel" data-id="' + x.id + '" data-s="' + esc(x.status) + '" aria-label="Statut">' + opts(STATUS, x.status) + "</select>" + due + "</div>" +
+      '<div class="tl"><select class="stsel" data-id="' + x.id + '" data-s="' + esc(x.status) + '" aria-label="' + esc(t("statusOf") + x.title) + '">' + opts(STATUS, x.status) + "</select>" + due + "</div>" +
       '<div><button type="button" class="ttl" data-edit="' + x.id + '"><span class="n">#' + esc(x.num) + "</span>" + esc(x.title) + "</button>" + badge +
       (x.notes ? '<p class="tn">' + esc(x.notes) + "</p>" : "") +
       '<div class="tmeta"><span class="tag o-' + esc(x.owner) + '">' + esc(lbl(x.owner)) + '</span><span class="tag p-' + esc(x.priority) + '">' + esc(lbl(x.priority)) + '</span><span class="tag">' + esc(lbl(x.category)) + "</span>" + who + "</div></div>" +
       '<button type="button" class="iconbtn" data-edit="' + x.id + '" aria-label="' + esc(t("edit")) + '"><svg class="ic"><use href="#i-r"/></svg></button></article>';
   }
 
+  function donePicking() { picking = false; if (listStale) render(); }
+
   async function setStatus(id, status) {
     const x = tasks.find((y) => y.id === id); if (!x) return;
-    const prev = x.status; x.status = status; renderList();
+    const prev = x.status; x.status = status; picking = false; render();
     const { data, error } = await client.from("retreat_tasks").update({ status }).eq("id", id).select().single();
-    if (error) { x.status = prev; renderList(); toast(t("fail") + error.message); return; }
-    Object.assign(x, data); render(); toast(t("saved"));
+    if (error) { const y = tasks.find((z) => z.id === id); if (y && y.status === status) y.status = prev; render(); toast(t("fail") + error.message); return; }
+    put(data); render(); toast(t("saved"));
   }
 
+  const FIELDS = { title: "#mT", owner: "#mOwner", due: "#mDue", status: "#mStatus", priority: "#mPrio", category: "#mCat", notes: "#mNotes" };
+  const norm = (k, v) => (k === "notes" || k === "due" ? v || null : v);
+  const readForm = () => Object.fromEntries(Object.entries(FIELDS).map(([k, sel]) => [k, norm(k, k === "title" || k === "notes" ? $(sel).value.trim() : $(sel).value)]));
+  const behindModal = () => document.querySelectorAll(".app, .tabs");
+
   function openEditor(id) {
-    editing = id ? tasks.find((x) => x.id === id) : null; delArmed = false;
+    const cur = id ? tasks.find((x) => x.id === id) : null;
+    if (id && !cur) return;
+    editing = cur ? { ...cur } : null; delArmed = false;
     const x = editing || { title: "", owner: me && OWNERS.includes(me.name) ? me.name : "Tous", due: "", status: "À faire", priority: "Moyenne", category: "Programme", notes: "" };
     $("#mTitle").textContent = editing ? t("editTask") + " #" + editing.num : t("newTask");
     $("#mT").value = x.title; $("#mOwner").innerHTML = opts(OWNERS, x.owner); $("#mDue").value = x.due || "";
     $("#mStatus").innerHTML = opts(STATUS, x.status); $("#mPrio").innerHTML = opts(PRIO, x.priority); $("#mCat").innerHTML = opts(CATS, x.category);
     $("#mNotes").value = x.notes || ""; $("#mDel").hidden = !editing; $("#mDel").textContent = t("del"); msg("#mMsg", "");
-    $("#tModal").hidden = false; setTimeout(() => $("#mT").focus(), 30);
+    $("#tModal").hidden = false; behindModal().forEach((n) => (n.inert = true)); setTimeout(() => $("#mT").focus(), 30);
   }
-  function closeEditor() { $("#tModal").hidden = true; editing = null; }
+  function closeEditor() {
+    const id = editing && editing.id;
+    $("#tModal").hidden = true; editing = null; behindModal().forEach((n) => (n.inert = false));
+    ((id && $('#tList .ttl[data-edit="' + id + '"]')) || $("#addBtn"))?.focus({ preventScroll: true });
+  }
+
+  // Nur die eigenen Änderungen speichern. Hat inzwischen jemand anderes dieselben Felder geändert, zuerst warnen.
+  // Rückgabe: { data } gespeichert, { error } Fehler, { text } Hinweis, {} nichts geändert.
+  async function updateTask() {
+    for (let i = 0; i < 3; i++) {
+      const rec = readForm(), base = editing;
+      const changed = Object.keys(FIELDS).filter((k) => rec[k] !== norm(k, base[k]));
+      if (!changed.length) return {};
+      const res = await client.from("retreat_tasks").update(Object.fromEntries(changed.map((k) => [k, rec[k]]))).eq("id", base.id).eq("updated_at", base.updated_at).select();
+      if (res.error) return { error: res.error };
+      if (res.data.length) return { data: res.data[0] };
+      const now = await client.from("retreat_tasks").select("*").eq("id", base.id).maybeSingle();
+      if (now.error) return { error: now.error };
+      if (!now.data) return { text: t("gone") };
+      if (editing !== base) return {};
+      const theirs = Object.keys(FIELDS).filter((k) => norm(k, now.data[k]) !== norm(k, base[k]));
+      theirs.filter((k) => !changed.includes(k)).forEach((k) => { $(FIELDS[k]).value = now.data[k] ?? ""; });
+      editing = { ...now.data };
+      const clash = theirs.filter((k) => changed.includes(k) && rec[k] !== norm(k, now.data[k]));
+      if (clash.length) {
+        const show = (k) => { const v = now.data[k]; return t("fields")[k] + " «" + (!v ? t("nothing") : k === "due" ? fmtDate(v) : lbl(v)) + "»"; };
+        return { text: t("conflict")(members[now.data.updated_by] || t("someone"), clash.map(show).join(", ")) };
+      }
+    }
+    return { error: { message: "" } };
+  }
 
   async function saveEditor(e) {
     e.preventDefault();
-    const rec = { title: $("#mT").value.trim(), owner: $("#mOwner").value, due: $("#mDue").value || null, status: $("#mStatus").value, priority: $("#mPrio").value, category: $("#mCat").value, notes: $("#mNotes").value.trim() || null };
-    if (!rec.title) { msg("#mMsg", t("needTitle"), true); return; }
+    if (!readForm().title) { msg("#mMsg", t("needTitle"), true); return; }
     $("#mSave").disabled = true;
-    const q = editing ? client.from("retreat_tasks").update(rec).eq("id", editing.id).select().single() : client.from("retreat_tasks").insert(rec).select().single();
-    const { data, error } = await q;
+    const res = editing ? await updateTask() : await client.from("retreat_tasks").insert(readForm()).select().single();
     $("#mSave").disabled = false;
-    if (error) { msg("#mMsg", t("fail") + error.message, true); return; }
-    const i = tasks.findIndex((x) => x.id === data.id); if (i >= 0) tasks[i] = data; else tasks.push(data);
-    closeEditor(); render(); toast(t("saved"));
+    if (res.error) { msg("#mMsg", t("fail") + res.error.message, true); return; }
+    if (res.text) { msg("#mMsg", res.text, true); return; }
+    if (res.data) { put(res.data); toast(t("saved")); }
+    closeEditor(); render();
   }
   async function deleteTask() {
     if (!editing) return;
@@ -274,10 +345,15 @@
     if (s.id === "fOwner") { f.owner = s.value; renderList(); }
     if (s.id === "fCat") { f.cat = s.value; renderList(); }
   });
+  document.addEventListener("pointerdown", (e) => { if (e.target.closest?.(".stsel")) picking = true; });
+  document.addEventListener("keydown", (e) => { if (!e.target.classList?.contains("stsel") || e.key === "Tab") return; if (e.key === "Escape") donePicking(); else picking = true; });
+  // kurz warten, damit ein Tippen auf einen Knopf in der Liste noch ankommt
+  document.addEventListener("focusout", (e) => { if (e.target.classList?.contains("stsel") && picking) setTimeout(() => { if (!document.activeElement?.classList.contains("stsel")) donePicking(); }, 400); });
   document.addEventListener("input", (e) => { if (e.target.id === "fQ") { f.q = e.target.value; renderList(); } });
   $("#tForm").addEventListener("submit", saveEditor);
   $("#tModal").addEventListener("click", (e) => { if (e.target.id === "tModal") closeEditor(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#tModal").hidden) closeEditor(); });
   document.addEventListener("langchange", () => { if (me) { render(); el.user.querySelector("span").innerHTML = esc(t("hello")) + " <b>" + esc(me.name) + "</b>"; $("#pwBtn").textContent = t("pwBtn"); $("#logoutBtn").textContent = t("logout"); } });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && me) load(); });
+  document.addEventListener("visibilitychange", () => { if (!me) return; if (document.visibilityState === "visible") { startVisit(); load(); } else markSeen(); });
+  setInterval(() => { if (document.visibilityState === "visible") markSeen(); }, 60e3);
 })();

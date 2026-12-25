@@ -862,7 +862,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 </div>
 
 <div class="modal" id="tModal" hidden>
-  <form class="mbox" id="tForm" novalidate>
+  <form class="mbox" id="tForm" role="dialog" aria-modal="true" aria-labelledby="mTitle" novalidate>
     <h3 id="mTitle"></h3>
     <label for="mT"><span lang="fr">Tâche</span><span lang="de">Aufgabe</span></label>
     <textarea id="mT" rows="2" maxlength="300" required></textarea>
