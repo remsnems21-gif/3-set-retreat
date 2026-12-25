@@ -119,8 +119,8 @@ button{font:inherit;color:inherit}
 .pn a.nx{margin-left:auto;padding:8px 10px 8px 16px;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* hero */
 .hero{background:var(--ink);color:var(--paper)}
-@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero .hero-top{grid-template-columns:minmax(0,1fr);max-width:none;margin:0;padding-bottom:clamp(28px,4vw,48px)}.hero .scene{aspect-ratio:auto;align-self:center;height:clamp(260px,26vw,380px)}}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:clamp(28px,4vw,56px) max(4vw,16px) 12px;max-width:1260px;margin:0 auto}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero .hero-top{max-width:none;margin:0;padding-bottom:clamp(28px,4vw,48px)}.hero .scene{aspect-ratio:auto;align-self:center;height:clamp(260px,26vw,380px)}}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(28px,4vw,56px) max(4vw,16px) 12px;max-width:1260px;margin:0 auto}
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sup);margin-bottom:12px}
 .wm{font-size:clamp(34px,4.6vw,62px);line-height:1.04;text-wrap:balance}
 .hlead{font-size:clamp(18px,1.7vw,21px);line-height:1.4;margin-top:16px;color:var(--pmut);max-width:48ch}
@@ -128,8 +128,8 @@ button{font:inherit;color:inherit}
 .hcta .btn.ghost{color:var(--paper);border-color:var(--pline)}
 .forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
 .forp b{color:var(--acc)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:28px;padding-top:22px;border-top:1px solid var(--pline)}
-@media(min-width:1200px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--pline)}
+@media(min-width:1600px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .facts dt{font-size:14px;color:var(--pmut)}
 .facts dd{font-size:18px;font-weight:700;line-height:1.3}
 .forp{margin-top:14px;font-size:17px;color:var(--paper);max-width:48ch}
@@ -141,7 +141,6 @@ button{font:inherit;color:inherit}
 /* la 3D va se charger : on ne montre pas l'image plate entre-temps (elle revient seulement si la 3D ne démarre pas) */
 .scene.will3d>svg,.scene.is3d>svg{visibility:hidden}
 @media(max-width:899px){.scene{aspect-ratio:auto;height:clamp(200px,48vw,280px)}}
-@media(max-width:600px){.hero-top{grid-template-columns:minmax(0,1fr)}}
 .g1{stop-color:var(--ink)}
 .g2{stop-color:color-mix(in srgb,var(--ink) 68%,var(--sup))}
 .sun{fill:var(--acc)}
@@ -550,7 +549,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         <p class="forp" data-p="sponsor"><span lang="fr">Pour votre marque&nbsp;: <b>des joueurs de padel engagés</b>, trois jours au contact de vos produits.</span><span lang="de">Für Ihre Marke: <b>engagierte Padelspielende</b>, drei Tage im Kontakt mit Ihren Produkten.</span></p>
         <div class="hcta"><a class="btn" href="#partenariat"><span lang="fr">Votre valeur ajoutée</span><span lang="de">Ihr Mehrwert</span></a><a class="btn ghost" href="#programme"><span lang="fr">Voir le programme</span><span lang="de">Programm ansehen</span></a></div>
         <dl class="facts">
-          <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd class="nw"><span lang="fr">16–18 avril 2027</span><span lang="de">16.–18. April 2027</span></dd></div>
+          <div><dt><span lang="fr">Édition pilote</span><span lang="de">Pilotausgabe</span></dt><dd><span lang="fr">16–18 avril 2027</span><span lang="de">16.–18. April 2027</span></dd></div>
           <div><dt><span lang="fr">Lieu</span><span lang="de">Ort</span></dt><dd><span lang="fr">Valais central</span><span lang="de">Mittelwallis</span></dd></div>
           <div><dt><span lang="fr">Participants</span><span lang="de">Teilnehmende</span></dt><dd><span lang="fr">12 joueurs confirmés</span><span lang="de">12 erfahrene Spielende</span></dd></div>
           <div><dt><span lang="fr">Format</span><span lang="de">Format</span></dt><dd><span lang="fr">Vendredi 13h au dimanche</span><span lang="de">Freitag 13 Uhr bis Sonntag</span></dd></div>
@@ -579,7 +578,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 <!-- CONCEPT -->
 <section class="view" data-v="concept">
   <div class="band"><div class="wrap">
-    <div class="vhead"><div><h2><span lang="fr">Le padel explose. Le corps doit suivre.</span><span lang="de">Padel boomt. Der Körper muss mithalten.</span></h2><p class="lede"><span lang="fr">La plupart viennent de la surcharge, et la surcharge se prévient.</span><span lang="de">Die meisten entstehen durch Überlastung, und Überlastung lässt sich vorbeugen.</span></p></div></div>
+    <div class="vhead"><div><h2><span lang="fr">Le padel explose. Le corps doit suivre.</span><span lang="de">Padel boomt. Der Körper muss mithalten.</span></h2><p class="lede"><span lang="fr">La plupart des blessures viennent de la surcharge, et la surcharge se prévient.</span><span lang="de">Die meisten Verletzungen entstehen durch Überlastung, und Überlastung lässt sich vorbeugen.</span></p></div></div>
     <div class="prob">
       <div>
         <p class="bignum">58&nbsp;%</p>
@@ -773,7 +772,7 @@ div.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
       <div class="mem panel"><div class="av" style="background:var(--paper);border:2px solid var(--line)">M</div><h3>Mathieu</h3><p class="role"><span lang="fr">Assistant coach sportif, Sion</span><span lang="de">Assistenz-Sportcoach, Sion</span></p>
         <ul><li><span lang="fr">Marketing, vente et communication</span><span lang="de">Marketing, Verkauf und Kommunikation</span></li><li><span lang="fr">Réseaux sociaux</span><span lang="de">Social Media</span></li></ul></div>
     </div>
-    <p class="hint"><span lang="fr">Avec 2 coachs de padel le samedi.</span><span lang="de">Am Samstag mit 2 Padel-Coachese.</span></p>
+    <p class="hint"><span lang="fr">Avec 2 coachs de padel le samedi.</span><span lang="de">Am Samstag mit 2 Padel-Coaches.</span></p>
   </div></div>
 </section>
 
@@ -977,7 +976,7 @@ const PAL=[
  {id:'thermal',name:'Thermal',cur:1,t:'#A9470F',c:{ink:['#10262E','Bleu nuit','Nachtblau'],acc:['#E8793F','Abricot','Aprikose'],sup:['#5FB3B0','Eau thermale','Thermalwasser'],paper:['#F5F0E6','Sable','Sand']},
   pro:['Calme et haut de gamme, l’abricot apporte l’énergie. Fait le lien avec les bains.','Ruhig und hochwertig, die Aprikose bringt Energie. Passt zu den Thermalbädern.'],con:['Proche de beaucoup de marques wellness.','Ähnlich wie viele Wellness-Marken.']},
  {id:'encre',name:'Encre',t:'#9B5C3D',c:{ink:['#171513','Encre','Tinte'],acc:['#C9774F','Argile','Ton'],sup:['#9AB3B9','Brume','Nebel'],paper:['#F2EDE4','Ivoire','Elfenbein']},
-  pro:['Luxe et calme, comme un spa haut de gamme. L’argile garde de la chaleur.','Luxuriös und ruhig wie ein hochwertiges Spa. Der Tonton bringt Wärme.'],con:['Moins sportive au premier regard.','Auf den ersten Blick weniger sportlich.']},
+  pro:['Luxe et calme, comme un spa haut de gamme. L’argile garde de la chaleur.','Luxuriös und ruhig wie ein hochwertiges Spa. Der Tonfarbton bringt Wärme.'],con:['Moins sportive au premier regard.','Auf den ersten Blick weniger sportlich.']},
  {id:'carbone',name:'Carbone',t:'#4963CC',c:{ink:['#0E0F11','Carbone','Karbon'],acc:['#5B7CFF','Bleu court','Courtblau'],sup:['#A8A196','Pierre','Stein'],paper:['#EEEDE8','Craie','Kreide']},
   pro:['Sport premium&nbsp;: noir profond et un seul accent bleu, très net.','Premium-Sport: tiefes Schwarz und ein einziger blauer Akzent, sehr klar.'],con:['Plus froide, le côté récupération ressort moins.','Kühler, die Erholung kommt weniger zur Geltung.']}
 ];
